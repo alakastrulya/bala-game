@@ -10,6 +10,7 @@ public class Pumpers : Hazard
     void Detonate()
     {
         AudioManager.Play(Sfx.Explosion);
+        JuiceManager.Explosion(transform.position);
         Explode();
     }
 

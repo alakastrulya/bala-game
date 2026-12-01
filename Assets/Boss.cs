@@ -38,9 +38,11 @@ public class Boss : MonoBehaviour
         hp -= dmg;
         if (hpBar != null) hpBar.value = hp;
         AudioManager.Play(Sfx.BossHit);
+        JuiceManager.BossHit(gameObject, sr.bounds.center);
 
         if (hp <= 0) Die();
-        else StartCoroutine(Flash());
+        else if (GetComponent<HitFlash>() == null || !GetComponent<HitFlash>().Supported || !JuiceManager.On)
+            StartCoroutine(Flash());   // old red flash without the shader
     }
 
     IEnumerator Flash()
@@ -55,6 +57,7 @@ public class Boss : MonoBehaviour
         dead = true;
         GetComponent<Collider2D>().enabled = false;
         AudioManager.Play(Sfx.EnemyDeath);
+        JuiceManager.EnemyDeath(sr.bounds.center);
         Invoke(nameof(ShowWin), 1.5f);
     }
 

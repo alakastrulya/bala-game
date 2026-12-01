@@ -245,7 +245,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 4a6601374b174495c83ce2f2c0ed79e8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -318,8 +318,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d14e10ea26a84fb292fcc9439aec32c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  hitClip: {fileID: 0}
-  deathClip: {fileID: 0}
   deathJump: 5
   deathTime: 1
   blinkTime: 0.3
@@ -393,7 +391,6 @@ MonoBehaviour:
   warnColor: {r: 1, g: 0, b: 0, a: 1}
   stateLabel: {fileID: 4431625192410528835}
   stats: {fileID: 11400000, guid: 0f9b35f76c3704ada8f8844dbb630aca, type: 2}
-  hissClip: {fileID: 0}
 --- !u!95 &2202960619052239430
 Animator:
   serializedVersion: 7

@@ -106,6 +106,7 @@ public class Player2D : MonoBehaviour
         if (other.CompareTag("Coin"))
         {
             AudioManager.Play(Sfx.Coin);
+            JuiceManager.Pickup(other.transform.position);
             Destroy(other.gameObject);
             coins++;
             Debug.Log("Coins: " + coins + " / " + coinsTotal);
@@ -149,6 +150,8 @@ public class Player2D : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Ground"))
         {
+            // dust only after a real landing, not when walking over the ground seams
+            JuiceManager.Land(other.GetContact(0).point, Mathf.Abs(other.relativeVelocity.y));
             onGround = true;
             onLanding();
         }

@@ -39,7 +39,11 @@ public class EnemyHealth : MonoBehaviour
         AudioManager.Play(Sfx.EnemyHit);
         UpdateBar();
         StopAllCoroutines();
-        StartCoroutine(Blink());
+        sr.enabled = true;
+        JuiceManager.EnemyHit(gameObject, sr.bounds.center);
+        // old blink when the effects are off or the enemy has no HitFlash material
+        HitFlash flash = GetComponent<HitFlash>();
+        if (!JuiceManager.On || flash == null || !flash.Supported) StartCoroutine(Blink());
 
         EnemyBase ai = GetComponent<EnemyBase>();
         if (ai != null) ai.Alert();
@@ -50,6 +54,7 @@ public class EnemyHealth : MonoBehaviour
         dead = true;
         StopAllCoroutines();
         AudioManager.Play(Sfx.EnemyDeath);
+        JuiceManager.EnemyDeath(sr.bounds.center);
 
         EnemyBase ai = GetComponent<EnemyBase>();
         if (ai != null) ai.enabled = false;
