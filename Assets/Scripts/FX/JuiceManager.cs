@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public class JuiceManager : MonoBehaviour
 {
     public static JuiceManager Instance { get; private set; }
-    public static bool On = true;                  // FX ON/OFF button: the before / after video
+    public static bool On = true;                  // Settings > Effects: the before / after video
     public static Vector3 ShakeOffset { get; private set; }
 
     FxLibrary lib;
@@ -20,8 +20,8 @@ public class JuiceManager : MonoBehaviour
     bool frozen;
     float shakeLeft, shakeLength, shakeStrength;
 
-    GameObject debugUI;
-    TMP_Text fpsLabel, switchLabel;
+    GameObject fpsUI;
+    TMP_Text fpsLabel;
     float fpsTimer;
     int fpsFrames;
 
@@ -54,14 +54,16 @@ public class JuiceManager : MonoBehaviour
         Instance = this;
         lib = library;
         Application.targetFrameRate = lib.targetFrameRate;
+        On = SaveSystem.Data.effectsOn;   // the player's choice from Settings
 
         // one global post-processing Volume for every scene
         volume = gameObject.AddComponent<Volume>();
         volume.isGlobal = true;
         volume.priority = 10f;
         volume.sharedProfile = lib.postProfile;
+        volume.enabled = On;
 
-        if (lib.showDebugUI) CreateDebugUI();
+        if (lib.showFps) CreateFpsCounter();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -84,7 +86,7 @@ public class JuiceManager : MonoBehaviour
             if (cam.GetComponent<CameraShake>() == null) cam.gameObject.AddComponent<CameraShake>();
         }
 
-        if (debugUI != null) debugUI.SetActive(IsLevelScene(scene.name));
+        if (fpsUI != null) fpsUI.SetActive(IsLevelScene(scene.name));
     }
 
     static bool IsLevelScene(string sceneName)
@@ -230,16 +232,22 @@ public class JuiceManager : MonoBehaviour
         UpdateFps();
     }
 
-    // ---------- FPS counter and FX switch ----------
-    public static void Toggle()
+    // ---------- Settings > Effects ----------
+    public static void SetOn(bool on)
     {
-        On = !On;
+        On = on;
+        SaveSystem.SetEffectsOn(on);
         if (Instance == null) return;
-        Instance.volume.enabled = On;
-        if (Instance.switchLabel != null) Instance.switchLabel.text = On ? "FX: ON" : "FX: OFF";
-        if (!On) { CancelHitStop(); Instance.shakeLeft = 0f; }
+        Instance.volume.enabled = on;   // post-processing off too
+        if (!on)
+        {
+            CancelHitStop();
+            Instance.shakeLeft = 0f;
+            ShakeOffset = Vector3.zero;
+        }
     }
 
+    // ---------- FPS counter ----------
     void UpdateFps()
     {
         if (fpsLabel == null) return;
@@ -251,32 +259,21 @@ public class JuiceManager : MonoBehaviour
         fpsTimer = 0f;
     }
 
-    void CreateDebugUI()
+    void CreateFpsCounter()
     {
-        debugUI = new GameObject("FxDebugUI");
-        debugUI.transform.SetParent(transform, false);
-        Canvas canvas = debugUI.AddComponent<Canvas>();
+        fpsUI = new GameObject("FpsCounter");
+        fpsUI.transform.SetParent(transform, false);
+        Canvas canvas = fpsUI.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 300;
-        CanvasScaler scaler = debugUI.AddComponent<CanvasScaler>();
+        CanvasScaler scaler = fpsUI.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
-        debugUI.AddComponent<GraphicRaycaster>();
 
         // top centre: away from the hearts (left), pause (right) and the controls (bottom)
-        fpsLabel = MakeText(debugUI.transform, "60 FPS", new Vector2(-110f, -40f), new Vector2(180f, 60f));
-
-        GameObject btn = new GameObject("FxSwitch");
-        btn.transform.SetParent(debugUI.transform, false);
-        RectTransform rt = btn.AddComponent<RectTransform>();
-        SetRect(rt, new Vector2(100f, -40f), new Vector2(200f, 64f));
-        Image img = btn.AddComponent<Image>();
-        img.color = new Color(0f, 0f, 0f, 0.45f);
-        btn.AddComponent<Button>().onClick.AddListener(Toggle);
-        switchLabel = MakeText(btn.transform, "FX: ON", Vector2.zero, new Vector2(200f, 64f));
-        switchLabel.rectTransform.anchorMin = switchLabel.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-        switchLabel.raycastTarget = false;
+        fpsLabel = MakeText(fpsUI.transform, "60 FPS", new Vector2(0f, -40f), new Vector2(200f, 60f));
+        fpsLabel.raycastTarget = false;
     }
 
     static TMP_Text MakeText(Transform parent, string text, Vector2 pos, Vector2 size)

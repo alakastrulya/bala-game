@@ -36,5 +36,5 @@ public class FxLibrary : ScriptableObject
     [Header("Other")]
     public float landSpeed = 4f;        // landing faster than this makes dust
     public int targetFrameRate = 60;    // phones run at 30 by default
-    public bool showDebugUI = true;     // FPS counter and the FX ON/OFF button
+    public bool showFps = true;         // FPS counter on levels: proof of 30+ FPS on the phone
 }

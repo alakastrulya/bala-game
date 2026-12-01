@@ -8,4 +8,5 @@ public class SaveData
     public List<int> bestScores = new List<int>();
     public float musicVolume = 1f;
     public float sfxVolume = 1f;
+    public bool effectsOn = true;
 }
