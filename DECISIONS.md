@@ -21,6 +21,10 @@ The agent created a "doctor-shooter" character; I replaced it with a field mouse
 
 2026-11-23 I checked where my old sounds came from. The music (Adai) and the win fanfare were taken from YouTube with no license, so I could not list them in the README. I replaced all music and sound effects others, synthesized online: dombra and sybyzgy-style music.
 
-2026-11-24 The enemies' wind-up clips (fox growl, goose hiss, mouse aim) were never assigned in the prefabs, so the attacks were silent. Now each enemy and the boss has its own wind-up sound that starts with the wind-up state, before the attack lands.
+# Week 13 - Juice Pass
+
+2026-12-01 In my HitFlash Shader Graph I first connected the white Color to Lerp A and the sprite to B, so the enemy was white all the time and normal on a hit. Swapped A and B. The flash uses a MaterialPropertyBlock, not a new Material on every hit.
+
+2026-12-01 The Sprite Unlit graph ignored the Sprite Renderer colour, so dying enemies no longer faded out. Added a Vertex Color node (Multiply with the texture, alpha through Split).
 
 2026-11-25 I accidentally deleted the Data folder in the Project window, and Cmd+Z did not bring it back. I restored it from the Trash, together with the .meta files, so all references in the scenes stayed.
