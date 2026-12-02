@@ -45,6 +45,7 @@ public static class SaveSystem
 
             loaded.unlockedLevels = Mathf.Max(1, loaded.unlockedLevels);
             if (!json.Contains("\"sfxVolume\"")) loaded.sfxVolume = 1f;   // save from week 11
+            if (!json.Contains("\"effectsOn\"")) loaded.effectsOn = true;  // save from week 12
             loaded.musicVolume = Mathf.Clamp01(loaded.musicVolume);
             loaded.sfxVolume = Mathf.Clamp01(loaded.sfxVolume);
             if (loaded.bestScores == null) loaded.bestScores = new System.Collections.Generic.List<int>();
@@ -103,6 +104,11 @@ public static class SaveSystem
         Data.sfxVolume = Mathf.Clamp01(volume);
     }
 
+    public static void SetEffectsOn(bool on)
+    {
+        Data.effectsOn = on;
+    }
+
     public static void AcknowledgeLoadFailed()
     {
         LoadFailed = false;
@@ -112,9 +118,11 @@ public static class SaveSystem
     {
         float music = Data.musicVolume;
         float sfx = Data.sfxVolume;
+        bool effects = Data.effectsOn;
         data = new SaveData();
         data.musicVolume = music;
         data.sfxVolume = sfx;
+        data.effectsOn = effects;
         Save();
     }
 }

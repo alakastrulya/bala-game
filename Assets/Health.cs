@@ -41,6 +41,7 @@ public class Health : MonoBehaviour
         else
         {
             AudioManager.Play(Sfx.PlayerHurt);
+            JuiceManager.PlayerHurt(gameObject, transform.position);
             StartCoroutine(InvincibilityRoutine());
         }
     }
@@ -53,6 +54,7 @@ public class Health : MonoBehaviour
 
         UpdateHeartsUI();
         AudioManager.Play(Sfx.Heal);
+        JuiceManager.Heal(transform.position);
     }
 
     IEnumerator InvincibilityRoutine()

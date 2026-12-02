@@ -42,6 +42,9 @@ public class WinMenu : MonoBehaviour
         if (levelCompleteResult != null) levelCompleteResult.text = result;
         if (winResult != null) winResult.text = result;
 
+        JuiceManager.CancelHitStop();   // the panel stops time itself
+        JuiceManager.Win();
+
         if (HasNextDataLevel || HasNextScene)
         {
             AudioManager.Play(Sfx.LevelComplete);

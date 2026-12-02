@@ -61,6 +61,7 @@ public class MenuButtons : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(true);
         if (pauseButton != null) pauseButton.SetActive(false);
 
+        JuiceManager.CancelHitStop();
         Time.timeScale = 0f;
         AudioManager.SetPaused(true);
     }

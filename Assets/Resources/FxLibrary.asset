@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 976a2ff954cf74c82b14cecb0499c048, type: 3}
+  m_Name: FxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::FxLibrary
+  hitSpark: {fileID: 185617496086806719, guid: d2f9a53cc383a49caa262da68a6d0f29, type: 3}
+  enemyDeath: {fileID: 7534144002729095921, guid: 42d34bf53269543ed9734e8dbe7e0142, type: 3}
+  coinSparkle: {fileID: 8141314285593541707, guid: aac031ef33b004bdf9581c8772737dc2, type: 3}
+  heal: {fileID: 2177896856881305710, guid: 487ab78cb0e27403aaf243079a06151b, type: 3}
+  playerHurt: {fileID: 8903690436812068510, guid: 2cb248f68bea74cf7bf32d2608ce4963, type: 3}
+  landDust: {fileID: 6440765851240087443, guid: 3f49eb0ea809c4bc5bc96dfd31ee7a85, type: 3}
+  explosion: {fileID: 5256493748708085766, guid: da4519a55e543470e99e0394ddbfbf4d, type: 3}
+  confetti: {fileID: 6723130271304333102, guid: 96ce48a80d9c84df8945077a722df789, type: 3}
+  postProfile: {fileID: 11400000, guid: 372b2697d1b5d454c86c78dfec264117, type: 2}
+  flashTime: 0.08
+  hitStopEnemy: 0.04
+  hitStopKill: 0.06
+  hitStopHurt: 0.06
+  shakeTime: 0.2
+  shakeHurt: 0.15
+  shakeKill: 0.08
+  shakeBoss: 0.1
+  shakeExplosion: 0.3
+  landSpeed: 4
+  targetFrameRate: 60
+  showDebugUI: 1
