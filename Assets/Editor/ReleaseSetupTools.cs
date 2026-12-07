@@ -243,6 +243,164 @@ public static class ReleaseSetupTools
         if (label != null) label.anchoredPosition += new Vector2(0f, dy);
     }
 
+    // Two columns inside the wooden frame, the same on every screen shape (phone, wide phone, iPad):
+    //   labels end at x = -150, controls start at x = -120; rows go down from the title.
+    const float LabelRight = -150f, ControlsLeft = -120f, LabelHeight = 60f;
+
+    [MenuItem("Tools/Release/9. Settings Panel: Clean Grid Layout")]
+    public static void SettingsGridLayout()
+    {
+        const string prefabPath = "Assets/Prefabs/SettingsPanel.prefab";
+        UnityEditor.SceneManagement.StageUtility.GoToMainStage();
+        GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+        var frame = (RectTransform)root.transform.Find("Frame");
+
+        // The frame was stretched with Scale (0.7, 1.2), so everything inside it was squashed too
+        // (round slider handles became ovals, labels needed Scale Y 0.59). Now the frame has a fixed
+        // size in canvas units and Scale 1 - the same on every screen, because the canvas matches height.
+        frame.localScale = Vector3.one;
+        frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(0.5f, 0.5f);
+        frame.anchoredPosition = Vector2.zero;
+        frame.sizeDelta = new Vector2(1000f, 940f);
+        foreach (Transform child in frame) child.localScale = Vector3.one;
+
+        // everything moves INTO the frame, so it scales and moves together with it
+        RectTransform Grab(string path)
+        {
+            Transform t = root.transform.Find(path) ?? frame.Find(path);
+            if (t == null) { Debug.LogWarning("SettingsPanel: not found " + path); return null; }
+            t.SetParent(frame, false);
+            var rt = (RectTransform)t;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            return rt;
+        }
+
+        RectTransform title = (RectTransform)frame.Find("Image");
+        title.anchorMin = title.anchorMax = new Vector2(0.5f, 0.5f);
+        title.pivot = new Vector2(0.5f, 0.5f);
+        SizeByHeight(title, 100f);
+        title.anchoredPosition = new Vector2(0f, 365f);
+
+        Label(Grab("LabelMusic"), 235f);
+        Label(Grab("LabelSounds"), 150f);
+        Label(Grab("Effects"), 65f);
+
+        Slider(Grab("Slider"), 235f);
+        Slider(Grab("SliderSounds"), 150f);
+
+        RectTransform toggle = Grab("Toggle");
+        toggle.pivot = new Vector2(0.5f, 0.5f);
+        toggle.sizeDelta = new Vector2(70f, 70f);
+        toggle.anchoredPosition = new Vector2(ControlsLeft + 35f, 65f);
+        toggle.localScale = Vector3.one;
+        var bg = (RectTransform)toggle.Find("Background");
+        bg.anchorMin = bg.anchorMax = bg.pivot = new Vector2(0.5f, 0.5f);
+        bg.anchoredPosition = Vector2.zero;
+        bg.sizeDelta = new Vector2(70f, 70f);
+
+        RectTransform close = Grab("Close");
+        RectTransform reset = Grab("Reset (1)");
+        foreach (RectTransform b in new[] { close, reset })
+        {
+            if (b == null) continue;
+            b.pivot = new Vector2(0.5f, 0.5f);
+            SizeByHeight(b, 100f);
+        }
+        if (close != null) close.anchoredPosition = new Vector2(-175f, -300f);
+        if (reset != null) reset.anchoredPosition = new Vector2(175f, -300f);
+
+        RectTransform extras = Grab("Extras");
+        if (extras != null)
+        {
+            extras.pivot = new Vector2(0.5f, 0.5f);
+            extras.anchoredPosition = Vector2.zero;
+            extras.sizeDelta = new Vector2(1000f, 600f);
+            var so = new SerializedObject(extras.GetComponent<SettingsExtras>());
+            so.FindProperty("rowHeight").floatValue = 80f;
+            so.FindProperty("labelRight").floatValue = LabelRight;
+            so.FindProperty("controlsLeft").floatValue = ControlsLeft;
+            so.FindProperty("languageY").floatValue = -20f;
+            so.FindProperty("privacyY").floatValue = -125f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+        PrefabUtility.UnloadPrefabContents(root);
+        Debug.Log("SettingsPanel: grid layout inside the frame (labels | controls), buttons at the bottom of the frame.");
+    }
+
+    static void Label(RectTransform rt, float y)
+    {
+        if (rt == null) return;
+        rt.localScale = Vector3.one;
+        rt.pivot = new Vector2(1f, 0.5f);   // right edge on the column line
+        rt.GetComponent<Image>().preserveAspect = true;
+        SizeByHeight(rt, LabelHeight);
+        rt.anchoredPosition = new Vector2(LabelRight, y);
+    }
+
+    static void Slider(RectTransform rt, float y)
+    {
+        if (rt == null) return;
+        rt.localScale = Vector3.one;
+        rt.pivot = new Vector2(0f, 0.5f);
+        rt.sizeDelta = new Vector2(520f, 56f);
+        rt.anchoredPosition = new Vector2(ControlsLeft, y);
+        // round handle: as wide as the slider is tall (it was 105 wide and 60 taller than the bar)
+        var handle = rt.GetComponent<UnityEngine.UI.Slider>()?.handleRect;
+        if (handle != null) handle.sizeDelta = new Vector2(56f, 0f);
+    }
+
+    static void SizeByHeight(RectTransform rt, float h)
+    {
+        Sprite s = rt.GetComponent<Image>()?.sprite;
+        float w = s != null ? h * s.rect.width / s.rect.height : rt.sizeDelta.x;
+        rt.sizeDelta = new Vector2(w, h);
+    }
+
+    // The Google Mobile Ads plugin can bring its iOS SDK as a Swift Package instead of a CocoaPod.
+    // Then no CocoaPods (and no admin password for Ruby gems) is needed - Xcode downloads the package.
+    [MenuItem("Tools/Release/10. iOS: Swift Packages, no CocoaPods")]
+    public static void IosUseSwiftPackages()
+    {
+        int changed = 0;
+        foreach (Object o in Resources.FindObjectsOfTypeAll<ScriptableObject>())
+        {
+            if (o.GetType().Name != "EDMResolverSettings") continue;
+            var so = new SerializedObject(o);
+            Set(so, "ios.swiftPackageManagerEnabled.value", true);
+            Set(so, "ios.podfileGenerationEnabled.value", false);
+            Set(so, "ios.autoPodToolInstallInEditor.value", false);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            var save = o.GetType().GetMethod("Save", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic,
+                null, new[] { typeof(bool) }, null);
+            save?.Invoke(o, new object[] { true });
+            changed++;
+        }
+        Debug.Log(changed > 0 ? "iOS Resolver: Swift Package Manager ON, Podfile / CocoaPods install OFF." : "EDM settings object not found.");
+    }
+
+    static void Set(SerializedObject so, string path, bool value)
+    {
+        SerializedProperty p = so.FindProperty(path);
+        if (p == null) { Debug.LogWarning("EDM setting not found: " + path); return; }
+        if (p.propertyType == SerializedPropertyType.Boolean) p.boolValue = value; else p.intValue = value ? 1 : 0;
+    }
+
+    [MenuItem("Tools/Release/11. Build iOS Xcode Project")]
+    public static void BuildIos()
+    {
+        string[] scenes = EditorBuildSettings.scenes.Where(sc => sc.enabled).Select(sc => sc.path).ToArray();
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        {
+            scenes = scenes,
+            locationPathName = "Builds/iOS",
+            target = BuildTarget.iOS,
+            options = BuildOptions.None
+        });
+        Debug.Log($"[Build] iOS: {report.summary.result}, {report.summary.totalErrors} errors -> {report.summary.outputPath}");
+    }
+
     [MenuItem("Tools/Release/7. Switch Platform to Android")]
     public static void SwitchToAndroid()
     {

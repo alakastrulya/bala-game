@@ -13,10 +13,12 @@ public class SettingsExtras : MonoBehaviour
     const float Gap = 16f;
 
     [SerializeField] float rowHeight = 80f;
-    [Tooltip("Centre of the [LANGUAGE] [ҚАЗ] [РУС] [ENG] row, inside this object")]
-    [SerializeField] Vector2 languageRow = new Vector2(0f, 48f);
-    [Tooltip("Centre of the [PRIVACY] [CONSENT] row, inside this object")]
-    [SerializeField] Vector2 privacyRow = new Vector2(0f, -48f);
+    [Tooltip("Labels end here (right edge), the same column as MUSIC / SOUNDS / EFFECTS")]
+    [SerializeField] float labelRight = -150f;
+    [Tooltip("Buttons start here (left edge), the same column as the sliders")]
+    [SerializeField] float controlsLeft = -120f;
+    [SerializeField] float languageY = -50f;
+    [SerializeField] float privacyY = -135f;
 
     readonly Dictionary<string, Image> langButtons = new Dictionary<string, Image>();
     RectTransform label;
@@ -51,7 +53,8 @@ public class SettingsExtras : MonoBehaviour
         if (lib == null) return;
 
         float h = rowHeight;
-        label = UiBuild.LocImage("Label_Language", transform, Vector2.zero, h * 0.5f).rectTransform;
+        label = UiBuild.LocImage("Label_Language", transform, Vector2.zero, h * 0.75f).rectTransform;
+        label.pivot = new Vector2(1f, 0.5f);   // grows to the left when the word is longer
 
         string[] codes = { "kk", "ru", "en" };
         Sprite[] sprites = { lib.langKk, lib.langRu, lib.langEn };
@@ -62,9 +65,9 @@ public class SettingsExtras : MonoBehaviour
             langButtons[code] = b.GetComponent<Image>();
         }
 
-        privacy = (RectTransform)UiBuild.LocButton("Btn_Privacy", transform, Vector2.zero, h * 0.8f,
+        privacy = (RectTransform)UiBuild.LocButton("Btn_Privacy", transform, Vector2.zero, h * 0.75f,
             () => Application.OpenURL(PrivacyPolicyUrl)).transform;
-        consent = (RectTransform)UiBuild.LocButton("Btn_Consent", transform, Vector2.zero, h * 0.8f,
+        consent = (RectTransform)UiBuild.LocButton("Btn_Consent", transform, Vector2.zero, h * 0.75f,
             AdsManager.ShowPrivacyOptions).transform;
     }
 
@@ -77,13 +80,20 @@ public class SettingsExtras : MonoBehaviour
         // pictures first get their new language (and width), then they are placed in rows
         foreach (LocalizedImage li in GetComponentsInChildren<LocalizedImage>(true)) li.Apply();
 
-        var top = new List<RectTransform> { label };
-        foreach (Image img in langButtons.Values) top.Add(img.rectTransform);
-        PlaceRow(top, languageRow);
+        // language: label right-aligned in the label column, buttons from the controls column
+        label.anchoredPosition = new Vector2(labelRight, languageY);
+        float x = controlsLeft;
+        foreach (string code in new[] { "kk", "ru", "en" })
+        {
+            RectTransform r = langButtons[code].rectTransform;
+            r.anchoredPosition = new Vector2(x + r.sizeDelta.x / 2f, languageY);
+            x += r.sizeDelta.x + Gap;
+        }
 
+        // privacy + consent: centred under everything
         var bottom = new List<RectTransform> { privacy };
         if (consent.gameObject.activeSelf) bottom.Add(consent);
-        PlaceRow(bottom, privacyRow);
+        PlaceRow(bottom, new Vector2(0f, privacyY));
 
         foreach (KeyValuePair<string, Image> pair in langButtons)
             pair.Value.color = pair.Key == Loc.Lang ? Color.white : new Color(1f, 1f, 1f, 0.45f);

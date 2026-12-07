@@ -43,7 +43,7 @@ MonoBehaviour:
     allowEmptyPodfileGeneration:
       value: 1
     podfileGenerationEnabled:
-      value: 1
+      value: 0
     cocoapodsIntegrationMethod:
       value: 2
     podToolExecutionViaShellEnabled:
@@ -51,7 +51,7 @@ MonoBehaviour:
     podToolShellExecutionSetLang:
       value: 1
     autoPodToolInstallInEditor:
-      value: 1
+      value: 0
     podfileAddUseFrameworks:
       value: 1
     podfileStaticLinkFrameworks:
