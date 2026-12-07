@@ -111,3 +111,12 @@ InitTestScene*.unity*
 
 .DS_Store
 .vscode/
+
+# ---- Release: signing keys and build outputs never go to GitHub ----
+*.keystore
+*.jks
+*.p12
+keystore-passwords*.txt
+*.aab
+*.apk
+*.symbols.zip
