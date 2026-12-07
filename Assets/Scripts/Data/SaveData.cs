@@ -9,4 +9,7 @@ public class SaveData
     public float musicVolume = 1f;
     public float sfxVolume = 1f;
     public bool effectsOn = true;
+    public string language = "";      // "" = pick from the phone language on first start
+    public int costume = 0;             // 0 = the usual blue chapan
+    public int costumesOwned = 1;       // bit mask, bit 0 (the usual costume) is always owned
 }
