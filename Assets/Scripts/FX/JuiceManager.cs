@@ -174,7 +174,7 @@ public class JuiceManager : MonoBehaviour
     {
         if (prefab == null) return;
         point.z = 0f;
-        Instantiate(prefab, point, Quaternion.identity);   // Play On Awake starts it, Stop Action: Destroy removes it
+        Pool.Spawn(prefab, point, Quaternion.identity);   // Play On Awake starts it, when it stops it goes back to the pool
     }
 
     public static void Shake(float strength)

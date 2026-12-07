@@ -4,13 +4,12 @@ public class Syringe : Hazard
 {
     const float LifeTime = 6f;
 
-    [HideInInspector] public float speed;
-
-    void Start()
+    // called by BossAttack right after Pool.Spawn
+    public void Launch(float speed)
     {
         rb.gravityScale = 0f;
         rb.linearVelocity = transform.right * speed;
-        Destroy(gameObject, LifeTime);
+        Pool.Despawn(gameObject, LifeTime);
     }
 
     protected override void OnLanded()

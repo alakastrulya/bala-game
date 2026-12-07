@@ -52,14 +52,14 @@ public class Spawner : MonoBehaviour
         GameObject warning = null;
         if (warningPrefab != null)
         {
-            warning = Instantiate(warningPrefab, new Vector3(x, markerY, 0), Quaternion.identity);
+            warning = Pool.Spawn(warningPrefab, new Vector3(x, markerY, 0), Quaternion.identity);
         }
 
         yield return new WaitForSeconds(stats.spawnWarnTime);
 
-        if (warning != null) Destroy(warning);
+        if (warning != null) Pool.Despawn(warning);
 
         Hazard randomPrefab = prefabs[Random.Range(0, prefabs.Length)];
-        Instantiate(randomPrefab, new Vector3(x, spawnY, 0), Quaternion.identity);
+        Pool.Spawn(randomPrefab, new Vector3(x, spawnY, 0), Quaternion.identity);
     }
 }

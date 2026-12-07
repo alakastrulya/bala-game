@@ -92,8 +92,8 @@ public class MouseShooter : EnemyBase
         float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
         Vector2 spawnPos = (Vector2)transform.position + aimDir * ThrowOffset;
 
-        Seed s = Instantiate(seedPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
-        s.speed = stats.shotSpeed;
+        Seed s = Pool.Spawn(seedPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
         s.damage = stats.damage;
+        s.Launch(stats.shotSpeed);
     }
 }

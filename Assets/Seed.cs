@@ -4,15 +4,20 @@ public class Seed : Hazard
 {
     const float LifeTime = 6f;
 
-    [HideInInspector] public float speed;
     [HideInInspector] public int damage;
 
-    void Start()
+    protected override void Awake()
     {
+        base.Awake();
         GetComponent<Collider2D>().isTrigger = true;
+    }
+
+    // called by MouseShooter right after Pool.Spawn
+    public void Launch(float speed)
+    {
         rb.gravityScale = 0f;
         rb.linearVelocity = transform.right * speed;
-        Destroy(gameObject, LifeTime);
+        Pool.Despawn(gameObject, LifeTime);
     }
 
     void OnTriggerEnter2D(Collider2D other)

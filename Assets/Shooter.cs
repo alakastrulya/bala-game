@@ -46,7 +46,7 @@ public class Shooter : MonoBehaviour
 
         AudioManager.Play(Sfx.Shoot);
 
-        GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        GameObject bullet = Pool.Spawn(bulletPrefab, transform.position, Quaternion.identity);
 
         if (transform.localScale.x < 0)
         {

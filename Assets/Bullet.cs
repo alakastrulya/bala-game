@@ -12,7 +12,7 @@ public class Bullet : MonoBehaviour
         var rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.linearVelocity = transform.right * speed;
-        Destroy(gameObject, LifeTime);
+        Pool.Despawn(gameObject, LifeTime);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -21,7 +21,7 @@ public class Bullet : MonoBehaviour
         if (boss != null)
         {
             boss.TakeHit(damage);
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
             return;
         }
 
@@ -29,7 +29,7 @@ public class Bullet : MonoBehaviour
         if (enemy != null)
         {
             enemy.TakeHit(damage);
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
             return;
         }
 
@@ -37,6 +37,6 @@ public class Bullet : MonoBehaviour
         if (h == null) return;
 
         h.HitByBullet();
-        Destroy(gameObject);
+        Pool.Despawn(gameObject);
     }
 }
