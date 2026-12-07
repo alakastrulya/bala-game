@@ -1,28 +1,28 @@
 fileFormatVersion: 2
-guid: 12028f14c8bc04d51b28ef89b974c104
+guid: 333a68356721f425ea66acf48a488caf
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1289473625939413735
-    second: Label_Music_ru_0
+      213: 1159053771226209986
+    second: Label_MusicFull_ru_0
   - first:
-      213: -3735897864093884406
-    second: Label_Music_ru_1
+      213: -3319549282878094767
+    second: Label_MusicFull_ru_1
   - first:
-      213: -5904244653433444623
-    second: Label_Music_ru_2
+      213: 329714364030997529
+    second: Label_MusicFull_ru_2
   - first:
-      213: 4069719556439002969
-    second: Label_Music_ru_3
+      213: 4743599169101045070
+    second: Label_MusicFull_ru_3
   - first:
-      213: 8771666008827519907
-    second: Label_Music_ru_4
+      213: -8411171117437369119
+    second: Label_MusicFull_ru_4
   - first:
-      213: -5496370389111283321
-    second: Label_Music_ru_5
+      213: -1031694758371062830
+    second: Label_MusicFull_ru_5
   - first:
-      213: 7897888718766589213
-    second: Label_Music_ru_6
+      213: -1943920353706728219
+    second: Label_MusicFull_ru_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -159,7 +159,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Label_Music_ru_0
+      name: Label_MusicFull_ru_0
       rect:
         serializedVersion: 2
         x: 11
@@ -174,14 +174,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7ea8a5d4e6125e110800000000000000
-      internalID: 1289473625939413735
+      spriteID: 2ced3859349c51010800000000000000
+      internalID: 1159053771226209986
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Label_Music_ru_1
+      name: Label_MusicFull_ru_1
       rect:
         serializedVersion: 2
         x: 47
@@ -196,14 +196,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a002b8dafac672cc0800000000000000
-      internalID: -3735897864093884406
+      spriteID: 15206a3d3879ee1d0800000000000000
+      internalID: -3319549282878094767
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Label_Music_ru_2
+      name: Label_MusicFull_ru_2
       rect:
         serializedVersion: 2
         x: 83
@@ -218,14 +218,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1f6a91d05c8ef0ea0800000000000000
-      internalID: -5904244653433444623
+      spriteID: 91459699771639400800000000000000
+      internalID: 329714364030997529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Label_Music_ru_3
+      name: Label_MusicFull_ru_3
       rect:
         serializedVersion: 2
         x: 119
@@ -240,14 +240,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 95fc101df5c8a7830800000000000000
-      internalID: 4069719556439002969
+      spriteID: e4d1b17cf46a4d140800000000000000
+      internalID: 4743599169101045070
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Label_Music_ru_4
+      name: Label_MusicFull_ru_4
       rect:
         serializedVersion: 2
         x: 149
@@ -262,14 +262,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3a36880c2c73bb970800000000000000
-      internalID: 8771666008827519907
+      spriteID: 1e4ce18de64854b80800000000000000
+      internalID: -8411171117437369119
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Label_Music_ru_5
+      name: Label_MusicFull_ru_5
       rect:
         serializedVersion: 2
         x: 161
@@ -284,14 +284,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 781eb0b8048f8b3b0800000000000000
-      internalID: -5496370389111283321
+      spriteID: 2db09aa551faea1f0800000000000000
+      internalID: -1031694758371062830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Label_Music_ru_6
+      name: Label_MusicFull_ru_6
       rect:
         serializedVersion: 2
         x: 197
@@ -306,8 +306,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d15c5a5e1ffea9d60800000000000000
-      internalID: 7897888718766589213
+      spriteID: 5e4a8a5dcbec505e0800000000000000
+      internalID: -1943920353706728219
       vertices: []
       indices: 
       edges: []
@@ -325,14 +325,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      Label_Music_ru_0: 1289473625939413735
-      Label_Music_ru_1: -3735897864093884406
-      Label_Music_ru_2: -5904244653433444623
-      Label_Music_ru_3: 4069719556439002969
-      Label_Music_ru_4: 8771666008827519907
-      Label_Music_ru_5: -5496370389111283321
-      Label_Music_ru_6: 7897888718766589213
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

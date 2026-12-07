@@ -80,9 +80,9 @@ MonoBehaviour:
   - en: {fileID: 21300000, guid: 40c504327e8914f34a3b92b89106b2c3, type: 3}
     ru: {fileID: 21300000, guid: 1d1b4e33f352641b896a18e3fa7fd417, type: 3}
     kk: {fileID: 21300000, guid: d38eb30948e284b2b96d4902d586a014, type: 3}
-  - en: {fileID: -3349817669818502191, guid: ed4df2c3ef0604dda8e2944f6463582c, type: 3}
-    ru: {fileID: 21300000, guid: 12028f14c8bc04d51b28ef89b974c104, type: 3}
-    kk: {fileID: 21300000, guid: 720b8e39f34824f2597a944d6b0a00f9, type: 3}
+  - en: {fileID: 21300000, guid: 9f65dd1cc04374093913ec04b745dbc8, type: 3}
+    ru: {fileID: 21300000, guid: 333a68356721f425ea66acf48a488caf, type: 3}
+    kk: {fileID: 21300000, guid: 668649b4d1a264fa0bde99e218c39d54, type: 3}
   - en: {fileID: 21300000, guid: ba3c18889a0214850bff12bd0744cd91, type: 3}
     ru: {fileID: 21300000, guid: 2020b4c18a6cf4e43bee1afb37a55cb3, type: 3}
     kk: {fileID: 21300000, guid: cfc3b4753644f4577acc47773dda5917, type: 3}

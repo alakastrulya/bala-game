@@ -58,7 +58,7 @@ public class LocLibrary : ScriptableObject
     {
         if (sprites == null) return null;
         foreach (SpriteSet set in sprites)
-            if (set.en != null && set.en.name == englishName) return set;
+            if (set.en != null && (set.en.name == englishName || set.en.texture.name == englishName)) return set;   // old sprites are called Btn_X_0
         return null;
     }
 }

@@ -13,6 +13,10 @@ public class SettingsExtras : MonoBehaviour
     const float Gap = 16f;
 
     [SerializeField] float rowHeight = 80f;
+    [Tooltip("Centre of the [LANGUAGE] [ҚАЗ] [РУС] [ENG] row, inside this object")]
+    [SerializeField] Vector2 languageRow = new Vector2(0f, 48f);
+    [Tooltip("Centre of the [PRIVACY] [CONSENT] row, inside this object")]
+    [SerializeField] Vector2 privacyRow = new Vector2(0f, -48f);
 
     readonly Dictionary<string, Image> langButtons = new Dictionary<string, Image>();
     RectTransform label;
@@ -54,7 +58,7 @@ public class SettingsExtras : MonoBehaviour
         for (int i = 0; i < codes.Length; i++)
         {
             string code = codes[i];
-            Button b = UiBuild.SpriteButton("Lang_" + code, transform, sprites[i], Vector2.zero, h * 0.8f, () => Loc.Set(code));
+            Button b = UiBuild.SpriteButton("Lang_" + code, transform, sprites[i], Vector2.zero, h * 0.7f, () => Loc.Set(code));
             langButtons[code] = b.GetComponent<Image>();
         }
 
@@ -75,25 +79,25 @@ public class SettingsExtras : MonoBehaviour
 
         var top = new List<RectTransform> { label };
         foreach (Image img in langButtons.Values) top.Add(img.rectTransform);
-        PlaceRow(top, rowHeight * 0.6f);
+        PlaceRow(top, languageRow);
 
         var bottom = new List<RectTransform> { privacy };
         if (consent.gameObject.activeSelf) bottom.Add(consent);
-        PlaceRow(bottom, -rowHeight * 0.6f);
+        PlaceRow(bottom, privacyRow);
 
         foreach (KeyValuePair<string, Image> pair in langButtons)
             pair.Value.color = pair.Key == Loc.Lang ? Color.white : new Color(1f, 1f, 1f, 0.45f);
     }
 
-    static void PlaceRow(List<RectTransform> items, float y)
+    static void PlaceRow(List<RectTransform> items, Vector2 centre)
     {
         float total = -Gap;
         foreach (RectTransform r in items) total += r.sizeDelta.x + Gap;
 
-        float x = -total / 2f;
+        float x = centre.x - total / 2f;
         foreach (RectTransform r in items)
         {
-            r.anchoredPosition = new Vector2(x + r.sizeDelta.x / 2f, y);
+            r.anchoredPosition = new Vector2(x + r.sizeDelta.x / 2f, centre.y);
             x += r.sizeDelta.x + Gap;
         }
     }
