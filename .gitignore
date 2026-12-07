@@ -120,3 +120,6 @@ keystore-passwords*.txt
 *.aab
 *.apk
 *.symbols.zip
+
+# local builds
+Builds/

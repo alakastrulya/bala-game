@@ -60,28 +60,29 @@ public class Wardrobe : MonoBehaviour
         // dark background that also blocks taps on the menu behind
         Image dim = UiBuild.Image("Dim", root, null, Vector2.zero, Vector2.zero);
         dim.preserveAspect = false;
-        dim.color = new Color(0f, 0f, 0f, 0.6f);
+        dim.color = new Color(0f, 0f, 0f, 0.85f);
+        dim.raycastTarget = true;
         var dimRt = dim.rectTransform;
         dimRt.anchorMin = Vector2.zero;
         dimRt.anchorMax = Vector2.one;
 
-        UiBuild.Image("Panel", root, lib != null ? lib.panelFrame : null, new Vector2(0, 30), new Vector2(800, 560));
-        UiBuild.LocImage("Title_Wardrobe", root, new Vector2(0, 320), 100);
+        UiBuild.Image("Panel", root, lib != null ? lib.panelFrame : null, new Vector2(0, 40), new Vector2(760, 500));
+        UiBuild.LocImage("Title_Wardrobe", root, new Vector2(0, 300), 96);
 
-        w.preview = UiBuild.Image("Preview", root, null, new Vector2(0, 80), new Vector2(240, 300));
-        w.lockIcon = UiBuild.Image("Lock", root, lib != null ? lib.lockIcon : null, new Vector2(0, 80), new Vector2(110, 110));
+        w.preview = UiBuild.Image("Preview", root, null, new Vector2(0, 90), new Vector2(220, 270));
+        w.lockIcon = UiBuild.Image("Lock", root, lib != null ? lib.lockIcon : null, new Vector2(0, 90), new Vector2(100, 100));
 
-        UiBuild.SpriteButton("Left", root, lib != null ? lib.arrowLeft : null, new Vector2(-290, 80), 110, () => w.Step(-1));
-        UiBuild.SpriteButton("Right", root, lib != null ? lib.arrowRight : null, new Vector2(290, 80), 110, () => w.Step(1));
+        UiBuild.SpriteButton("Left", root, lib != null ? lib.arrowLeft : null, new Vector2(-270, 90), 100, () => w.Step(-1));
+        UiBuild.SpriteButton("Right", root, lib != null ? lib.arrowRight : null, new Vector2(270, 90), 100, () => w.Step(1));
 
-        w.nameText = UiBuild.Text("Name", root, new Vector2(0, -105), new Vector2(680, 60), 34, Ink);
-        w.hintText = UiBuild.Text("Hint", root, new Vector2(0, -170), new Vector2(680, 70), 22, Ink);
+        w.nameText = UiBuild.Text("Name", root, new Vector2(0, -80), new Vector2(640, 56), 32, Ink);
+        w.hintText = UiBuild.Text("Hint", root, new Vector2(0, -140), new Vector2(640, 64), 22, Ink);
 
-        w.watchButton = UiBuild.LocButton("Btn_WatchAd", root, new Vector2(-220, -330), 110, w.WatchAd);
-        w.selectButton = UiBuild.LocButton("Btn_Select", root, new Vector2(-220, -330), 110, w.Select);
-        w.wearingButton = UiBuild.LocButton("Btn_Wearing", root, new Vector2(-220, -330), 110, null);
+        w.watchButton = UiBuild.LocButton("Btn_WatchAd", root, new Vector2(-210, -290), 100, w.WatchAd);
+        w.selectButton = UiBuild.LocButton("Btn_Select", root, new Vector2(-210, -290), 100, w.Select);
+        w.wearingButton = UiBuild.LocButton("Btn_Wearing", root, new Vector2(-210, -290), 100, null);
         w.wearingButton.interactable = false;
-        UiBuild.LocButton("Btn_Close", root, new Vector2(220, -330), 110, w.Close);
+        UiBuild.LocButton("Btn_Close", root, new Vector2(210, -290), 100, w.Close);
     }
 
     void Step(int dir)

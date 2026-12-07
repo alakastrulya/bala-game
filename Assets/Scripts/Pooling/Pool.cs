@@ -14,7 +14,7 @@ public static class Pool
     static readonly Dictionary<GameObject, ObjectPool<GameObject>> pools = new Dictionary<GameObject, ObjectPool<GameObject>>();
     static bool hooked;
 
-    public static int Created { get; private set; }   // how many objects were really instantiated (debug)
+    public static int Created { get; private set; }   // how many objects were really instantiated (debug, both modes)
 
     // false = old way (Instantiate / Destroy), only to measure "before pooling" in the Profiler.
     // Switch it in Unity: Tools > Release > Pooling ON-OFF (for testing).
@@ -42,7 +42,7 @@ public static class Pool
     public static GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation)
     {
         if (prefab == null) return null;
-        if (!Enabled) return Object.Instantiate(prefab, position, rotation);   // "before pooling" mode
+        if (!Enabled) { Created++; return Object.Instantiate(prefab, position, rotation); }   // "before pooling" mode
         Hook();
 
         if (!pools.TryGetValue(prefab, out ObjectPool<GameObject> pool))

@@ -188,6 +188,100 @@ public static class ReleaseSetupTools
         Debug.Log("Main Menu: Costumes button added. SettingsPanel: language + privacy rows added.");
     }
 
+    [MenuItem("Tools/Release/6. Fix Settings Panel Layout")]
+    public static void FixSettingsLayout()
+    {
+        const string prefabPath = "Assets/Prefabs/SettingsPanel.prefab";
+        UnityEditor.SceneManagement.StageUtility.GoToMainStage();
+        GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+        Transform frame = root.transform.Find("Frame");
+        Transform sounds = frame.Find("LabelSounds");
+        var music = (RectTransform)root.transform.Find("Slider");
+        var soundsSlider = (RectTransform)root.transform.Find("SliderSounds");
+        var toggle = (RectTransform)root.transform.Find("Toggle");
+        var effects = (RectTransform)frame.Find("Effects");
+
+        // "MUSIC" was 5 separate letter pictures - one picture can be translated, 5 letters can't
+        var labelMusic = (RectTransform)frame.Find("LabelMusic");
+        if (labelMusic == null)
+        {
+            foreach (Transform letter in frame.Cast<Transform>().Where(t => t.name == "M" || t.name.StartsWith("M (")).ToList())
+                Object.DestroyImmediate(letter.gameObject);
+            labelMusic = (RectTransform)Object.Instantiate(sounds.gameObject, frame).transform;
+            labelMusic.name = "LabelMusic";
+            labelMusic.GetComponent<Image>().sprite = FindSprite("Label_MusicFull");
+            labelMusic.anchoredPosition = ((RectTransform)sounds).anchoredPosition + new Vector2(0f, music.anchoredPosition.y - soundsSlider.anchoredPosition.y);
+        }
+
+        // rows: Music, Sounds, Effects, Language, Privacy - above the Close / Reset buttons
+        Move(music, labelMusic, 125f);
+        Move(soundsSlider, (RectTransform)sounds, 45f);
+        Move(toggle, effects, -35f);
+
+        var extras = (RectTransform)root.transform.Find("Extras");
+        if (extras != null)
+        {
+            extras.anchoredPosition = Vector2.zero;
+            extras.sizeDelta = new Vector2(1400f, 400f);
+            var so = new SerializedObject(extras.GetComponent<SettingsExtras>());
+            so.FindProperty("rowHeight").floatValue = 80f;
+            so.FindProperty("languageRow").vector2Value = new Vector2(-330f, -35f);   // left of "Effects"
+            so.FindProperty("privacyRow").vector2Value = new Vector2(0f, -120f);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+        PrefabUtility.UnloadPrefabContents(root);
+        Debug.Log("SettingsPanel: one Music label, rows moved, language + privacy rows above the buttons.");
+    }
+
+    // moves a row (control + its label) so the control is at y, the label keeps its offset
+    static void Move(RectTransform control, RectTransform label, float y)
+    {
+        float dy = y - control.anchoredPosition.y;
+        control.anchoredPosition += new Vector2(0f, dy);
+        if (label != null) label.anchoredPosition += new Vector2(0f, dy);
+    }
+
+    [MenuItem("Tools/Release/7. Switch Platform to Android")]
+    public static void SwitchToAndroid()
+    {
+        EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+    }
+
+    // Builds Builds/Bala-1.0.0-<code>.aab and .apk. The keystore passwords must be typed in
+    // Player Settings > Publishing Settings first (Unity keeps them only until it is closed).
+    [MenuItem("Tools/Release/8. Build AAB + APK")]
+    public static void BuildAndroid()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android) { Debug.LogError("Switch to Android first (step 7)."); return; }
+        if (!PlayerSettings.Android.useCustomKeystore || string.IsNullOrEmpty(PlayerSettings.Android.keystorePass))
+        {
+            Debug.LogError("No keystore / password: Player Settings > Publishing Settings > Custom Keystore, then type both passwords.");
+            return;
+        }
+
+        Directory.CreateDirectory("Builds");
+        string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+        string name = "Builds/Bala-" + PlayerSettings.bundleVersion + "-" + PlayerSettings.Android.bundleVersionCode;
+        bool oldBundle = EditorUserBuildSettings.buildAppBundle;
+
+        foreach (bool aab in new[] { true, false })
+        {
+            EditorUserBuildSettings.buildAppBundle = aab;
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = name + (aab ? ".aab" : ".apk"),
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            });
+            Debug.Log($"[Build] {(aab ? "AAB" : "APK")}: {report.summary.result}, {report.summary.totalSize / (1024f * 1024f):F1} MB, {report.summary.totalErrors} errors -> {report.summary.outputPath}");
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) break;
+        }
+        EditorUserBuildSettings.buildAppBundle = oldBundle;
+    }
+
     // Only for the Profiler "before / after" test. Checked = pooling OFF.
     const string PoolingMenu = "Tools/Release/Pooling OFF (for Profiler 'before' test)";
 

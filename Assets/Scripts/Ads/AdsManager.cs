@@ -89,6 +89,12 @@ public class AdsManager : MonoBehaviour
     // ---------- 1. Consent (UMP) ----------
     void RequestConsent()
     {
+#if UNITY_EDITOR
+        // In the Editor the consent form is only a placeholder that freezes the game until it is clicked.
+        // The real form is tested on the phone; here the SDK (with test placeholder ads) starts at once.
+        StartSdk();
+        return;
+#endif
         var request = new ConsentRequestParameters { TagForUnderAgeOfConsent = false };
         if (DebugConsentAsEea && Debug.isDebugBuild)
         {
