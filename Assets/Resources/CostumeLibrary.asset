@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CostumeLibrary
   costumes:
   - nameKey: costume_0
+    adsToUnlock: 1
     preview: {fileID: -6919565515952023312, guid: adad4da313fe6428e90aae3c31e4eed4, type: 3}
     sprites:
     - {fileID: -6919565515952023312, guid: adad4da313fe6428e90aae3c31e4eed4, type: 3}
@@ -59,6 +60,7 @@ MonoBehaviour:
     - {fileID: -5719155623684579896, guid: 395dcdb36a7f9470cadf3ff769312b21, type: 3}
     - {fileID: -9131552908215220999, guid: 8802c6a6fc50149c6931bf51c17abf45, type: 3}
   - nameKey: costume_1
+    adsToUnlock: 1
     preview: {fileID: -6919565515952023312, guid: 365004eff27e4463bf49d733cb1d2d95, type: 3}
     sprites:
     - {fileID: -7604335895942486383, guid: 365004eff27e4463bf49d733cb1d2d95, type: 3}
@@ -104,6 +106,7 @@ MonoBehaviour:
     - {fileID: -5719155623684579896, guid: d573cab3643c45629fa191bcf728d420, type: 3}
     - {fileID: -9131552908215220999, guid: d7c43448649c4920ace0b8353e55fb23, type: 3}
   - nameKey: costume_2
+    adsToUnlock: 1
     preview: {fileID: -6919565515952023312, guid: de60e849785e4decaf4374d8ae1b2e1e, type: 3}
     sprites:
     - {fileID: -7604335895942486383, guid: de60e849785e4decaf4374d8ae1b2e1e, type: 3}
@@ -149,6 +152,7 @@ MonoBehaviour:
     - {fileID: -5719155623684579896, guid: bdb3b6e5d688410687800113e3a44bde, type: 3}
     - {fileID: -9131552908215220999, guid: 7ceda7d1d21846b195b1ca99c71f9cf9, type: 3}
   - nameKey: costume_3
+    adsToUnlock: 3
     preview: {fileID: -6919565515952023312, guid: fb35b0d7063f4f49a7c040372e60ad61, type: 3}
     sprites:
     - {fileID: -7604335895942486383, guid: fb35b0d7063f4f49a7c040372e60ad61, type: 3}

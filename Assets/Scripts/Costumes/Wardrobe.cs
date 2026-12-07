@@ -19,9 +19,20 @@ public class Wardrobe : MonoBehaviour
     Button selectButton;
     Button wearingButton;
 
+    readonly System.Collections.Generic.List<GameObject> hiddenButtons = new System.Collections.Generic.List<GameObject>();
+
     public static void Open()
     {
         if (instance == null) Build();
+        // the menu buttons behind the window are hidden while it is open (the background stays)
+        GameObject menu = GameObject.Find("MainPanel");
+        if (menu != null)
+            foreach (Transform child in menu.transform)
+                if (child.name.StartsWith("Btn_") && child.gameObject.activeSelf)
+                {
+                    child.gameObject.SetActive(false);
+                    instance.hiddenButtons.Add(child.gameObject);
+                }
         instance.shown = SaveSystem.Data.costume;
         instance.gameObject.SetActive(true);
         instance.Refresh();
@@ -42,6 +53,8 @@ public class Wardrobe : MonoBehaviour
     {
         AdsManager.StateChanged -= Refresh;
         Loc.Changed -= Refresh;
+        foreach (GameObject b in hiddenButtons) if (b != null) b.SetActive(true);
+        hiddenButtons.Clear();
     }
 
     void OnDestroy()
@@ -60,7 +73,7 @@ public class Wardrobe : MonoBehaviour
         // dark background that also blocks taps on the menu behind
         Image dim = UiBuild.Image("Dim", root, null, Vector2.zero, Vector2.zero);
         dim.preserveAspect = false;
-        dim.color = new Color(0.08f, 0.04f, 0.02f, 0.94f);   // the menu buttons behind must not show through
+        dim.color = new Color(0f, 0f, 0f, 0.6f);
         dim.raycastTarget = true;
         var dimRt = dim.rectTransform;
         dimRt.anchorMin = Vector2.zero;
@@ -125,7 +138,12 @@ public class Wardrobe : MonoBehaviour
         {
             bool ready = AdsManager.RewardedReady;
             watchButton.interactable = ready;
-            Loc.Put(hintText, Loc.T(ready ? "costume_locked" : "ad_loading"));
+            int need = Mathf.Max(1, c.adsToUnlock);
+            int watched = SaveSystem.CostumeAdsWatched(shown);
+            string text = !ready ? Loc.T("ad_loading")
+                        : need == 1 ? Loc.T("costume_locked")
+                        : Loc.F("costume_locked_many", need, watched);
+            Loc.Put(hintText, text);
         }
     }
 
@@ -139,16 +157,27 @@ public class Wardrobe : MonoBehaviour
     void WatchAd()
     {
         int costume = shown;
+        int need = Mathf.Max(1, CostumeLibrary.Get.costumes[costume].adsToUnlock);
         AdsManager.ShowRewarded(() =>
         {
-            // the player watched the ad to the end -> only now the costume is given
-            SaveSystem.UnlockCostume(costume);
-            SaveSystem.SetCostume(costume);
-            SaveSystem.Save();
-            AudioManager.Play(Sfx.Win);
+            // the player watched the ad to the end -> only now it counts
+            int watched = SaveSystem.AddCostumeAd(costume);
             shown = costume;
-            Refresh();
-            Loc.Put(hintText, Loc.T("costume_unlocked"));
+            if (watched >= need)
+            {
+                SaveSystem.UnlockCostume(costume);
+                SaveSystem.SetCostume(costume);
+                SaveSystem.Save();
+                AudioManager.Play(Sfx.Win);
+                Refresh();
+                Loc.Put(hintText, Loc.T("costume_unlocked"));
+            }
+            else
+            {
+                SaveSystem.Save();
+                AudioManager.Play(Sfx.Coin);   // one step closer
+                Refresh();
+            }
         });
     }
 }

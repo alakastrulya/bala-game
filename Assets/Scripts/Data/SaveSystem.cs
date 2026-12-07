@@ -48,6 +48,7 @@ public static class SaveSystem
             if (!json.Contains("\"effectsOn\"")) loaded.effectsOn = true;  // save from week 12
             if (loaded.language == null) loaded.language = "";            // saves from week 13
             loaded.costumesOwned |= 1;
+            if (loaded.costumeAdsWatched == null) loaded.costumeAdsWatched = new int[0];
             if (loaded.costume < 0 || loaded.costume > 30 || (loaded.costumesOwned & (1 << loaded.costume)) == 0) loaded.costume = 0;
             loaded.musicVolume = Mathf.Clamp01(loaded.musicVolume);
             loaded.sfxVolume = Mathf.Clamp01(loaded.sfxVolume);
@@ -127,6 +128,22 @@ public static class SaveSystem
         Data.costumesOwned |= 1 << index;
     }
 
+    // Some costumes need several rewarded ads. Each ad counts only for the costume it was watched for.
+    public static int CostumeAdsWatched(int index)
+    {
+        int[] a = Data.costumeAdsWatched;
+        return a != null && index >= 0 && index < a.Length ? a[index] : 0;
+    }
+
+    public static int AddCostumeAd(int index)
+    {
+        int[] a = Data.costumeAdsWatched ?? new int[0];
+        if (a.Length <= index) System.Array.Resize(ref a, index + 1);
+        a[index]++;
+        Data.costumeAdsWatched = a;
+        return a[index];
+    }
+
     public static void SetCostume(int index)
     {
         if (OwnsCostume(index)) Data.costume = index;
@@ -145,6 +162,7 @@ public static class SaveSystem
         string language = Data.language;
         int costume = Data.costume;
         int owned = Data.costumesOwned;   // costumes were earned by watching ads - a reset keeps them
+        int[] adsWatched = Data.costumeAdsWatched;
         data = new SaveData();
         data.musicVolume = music;
         data.sfxVolume = sfx;
@@ -152,6 +170,7 @@ public static class SaveSystem
         data.language = language;
         data.costume = costume;
         data.costumesOwned = owned;
+        data.costumeAdsWatched = adsWatched;
         Save();
     }
 }

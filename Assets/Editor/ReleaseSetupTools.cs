@@ -94,6 +94,7 @@ public static class ReleaseSetupTools
             list.Add(MakeCostume("costume_" + (i + 1), sprites));
         }
 
+        list[list.Count - 1].adsToUnlock = 3;   // the last, rarest chapan takes 3 ads
         lib.costumes = list.ToArray();
         EditorUtility.SetDirty(lib);
         AssetDatabase.SaveAssets();

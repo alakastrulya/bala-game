@@ -12,6 +12,7 @@ public class CostumeLibrary : ScriptableObject
     public class Costume
     {
         public string nameKey = "costume_0";   // key in LocTable
+        [Min(1)] public int adsToUnlock = 1;   // rewarded ads needed to open it (the last chapan needs 3)
         public Sprite preview;
         public Sprite[] sprites;
 

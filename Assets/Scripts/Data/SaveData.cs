@@ -12,4 +12,5 @@ public class SaveData
     public string language = "";      // "" = pick from the phone language on first start
     public int costume = 0;             // 0 = the usual blue chapan
     public int costumesOwned = 1;       // bit mask, bit 0 (the usual costume) is always owned
+    public int[] costumeAdsWatched = new int[0];   // rewarded ads already watched for each locked costume
 }
