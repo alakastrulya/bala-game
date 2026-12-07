@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Put on an empty object inside a Settings panel (Main Menu and pause). It builds one row:
-//   [ҚАЗАҚША ▼]  [ТАҒЫ...]
-// The first button opens a small drop-down list of languages,
-// the second opens the "Ads and data" window (privacy policy + ad consent).
+// Put on an empty object inside a Settings panel (Main Menu and pause). It adds two buttons:
+//   ӘСЕРЛЕР [x]  [ҚАЗАҚША ▼]     <- language picker right of the Effects toggle, opens a drop-down
+//   [ТАҒЫ...]                    <- under the Effects label, opens the "Ads and data" window
+// The drop-down falls into the empty space under the picker, so it covers no other button.
 [RequireComponent(typeof(RectTransform))]
 public class SettingsExtras : MonoBehaviour
 {
@@ -14,7 +14,10 @@ public class SettingsExtras : MonoBehaviour
     static readonly string[] Codes = { "kk", "ru", "en" };
 
     [SerializeField] float rowHeight = 80f;
-    [SerializeField] float rowY = -50f;
+    [Tooltip("Left edge and centre height of the language picker")]
+    [SerializeField] Vector2 pickerLeft = new Vector2(-20f, 65f);
+    [Tooltip("Right edge and centre height of the MORE... button")]
+    [SerializeField] Vector2 moreRight = new Vector2(-150f, -45f);
 
     Image picker;
     RectTransform advanced;
@@ -63,11 +66,9 @@ public class SettingsExtras : MonoBehaviour
 
         advanced.GetComponent<LocalizedImage>()?.Apply();
 
-        // [picker] [more...] centred in one row
         RectTransform p = picker.rectTransform;
-        float total = p.sizeDelta.x + Gap + advanced.sizeDelta.x;
-        p.anchoredPosition = new Vector2(-total / 2f + p.sizeDelta.x / 2f, rowY);
-        advanced.anchoredPosition = new Vector2(total / 2f - advanced.sizeDelta.x / 2f, rowY);
+        p.anchoredPosition = new Vector2(pickerLeft.x + p.sizeDelta.x / 2f, pickerLeft.y);
+        advanced.anchoredPosition = new Vector2(moreRight.x - advanced.sizeDelta.x / 2f, moreRight.y);
     }
 
     static Sprite Pick(Sprite kk, Sprite ru, Sprite en, string code)

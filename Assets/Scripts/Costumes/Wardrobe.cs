@@ -60,29 +60,38 @@ public class Wardrobe : MonoBehaviour
         // dark background that also blocks taps on the menu behind
         Image dim = UiBuild.Image("Dim", root, null, Vector2.zero, Vector2.zero);
         dim.preserveAspect = false;
-        dim.color = new Color(0f, 0f, 0f, 0.85f);
+        dim.color = new Color(0.08f, 0.04f, 0.02f, 0.94f);   // the menu buttons behind must not show through
         dim.raycastTarget = true;
         var dimRt = dim.rectTransform;
         dimRt.anchorMin = Vector2.zero;
         dimRt.anchorMax = Vector2.one;
 
-        UiBuild.Image("Panel", root, lib != null ? lib.panelFrame : null, new Vector2(0, 40), new Vector2(760, 500));
-        UiBuild.LocImage("Title_Wardrobe", root, new Vector2(0, 300), 96);
+        // Everything is placed in canvas units; the canvas matches the screen height,
+        // so the window looks the same on every phone and on iPad.
+        UiBuild.Image("Panel", root, lib != null ? lib.panelFrame : null, new Vector2(0, 60), new Vector2(780, 520));
+        UiBuild.LocImage("Title_Wardrobe", root, new Vector2(0, 345), 96);
 
-        w.preview = UiBuild.Image("Preview", root, null, new Vector2(0, 90), new Vector2(220, 270));
-        w.lockIcon = UiBuild.Image("Lock", root, lib != null ? lib.lockIcon : null, new Vector2(0, 90), new Vector2(100, 100));
+        w.preview = UiBuild.Image("Preview", root, null, new Vector2(0, 140), new Vector2(200, 230));
+        w.lockIcon = UiBuild.Image("Lock", root, lib != null ? lib.lockIcon : null, new Vector2(0, 130), new Vector2(84, 84));
 
-        UiBuild.SpriteButton("Left", root, lib != null ? lib.arrowLeft : null, new Vector2(-270, 90), 100, () => w.Step(-1));
-        UiBuild.SpriteButton("Right", root, lib != null ? lib.arrowRight : null, new Vector2(270, 90), 100, () => w.Step(1));
+        UiBuild.SpriteButton("Left", root, lib != null ? lib.arrowLeft : null, new Vector2(-260, 140), 96, () => w.Step(-1));
+        UiBuild.SpriteButton("Right", root, lib != null ? lib.arrowRight : null, new Vector2(260, 140), 96, () => w.Step(1));
 
-        w.nameText = UiBuild.Text("Name", root, new Vector2(0, -80), new Vector2(640, 56), 32, Ink);
-        w.hintText = UiBuild.Text("Hint", root, new Vector2(0, -140), new Vector2(640, 64), 22, Ink);
+        // name and hint get their own boxes inside the cream area; long Kazakh / Russian lines shrink to fit
+        w.nameText = UiBuild.Text("Name", root, new Vector2(0, -5), new Vector2(560, 50), 30, Ink);
+        w.nameText.enableAutoSizing = true;
+        w.nameText.fontSizeMin = 18;
+        w.nameText.fontSizeMax = 30;
+        w.hintText = UiBuild.Text("Hint", root, new Vector2(0, -75), new Vector2(520, 70), 20, Ink);
+        w.hintText.enableAutoSizing = true;
+        w.hintText.fontSizeMin = 12;
+        w.hintText.fontSizeMax = 20;
 
-        w.watchButton = UiBuild.LocButton("Btn_WatchAd", root, new Vector2(-210, -290), 100, w.WatchAd);
-        w.selectButton = UiBuild.LocButton("Btn_Select", root, new Vector2(-210, -290), 100, w.Select);
-        w.wearingButton = UiBuild.LocButton("Btn_Wearing", root, new Vector2(-210, -290), 100, null);
+        w.watchButton = UiBuild.LocButton("Btn_WatchAd", root, new Vector2(-190, -300), 96, w.WatchAd);
+        w.selectButton = UiBuild.LocButton("Btn_Select", root, new Vector2(-190, -300), 96, w.Select);
+        w.wearingButton = UiBuild.LocButton("Btn_Wearing", root, new Vector2(-190, -300), 96, null);
         w.wearingButton.interactable = false;
-        UiBuild.LocButton("Btn_Close", root, new Vector2(210, -290), 100, w.Close);
+        UiBuild.LocButton("Btn_Close", root, new Vector2(190, -300), 96, w.Close);
     }
 
     void Step(int dir)

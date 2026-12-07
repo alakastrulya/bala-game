@@ -319,8 +319,9 @@ public static class ReleaseSetupTools
             extras.anchoredPosition = Vector2.zero;
             extras.sizeDelta = new Vector2(1000f, 600f);
             var so = new SerializedObject(extras.GetComponent<SettingsExtras>());
-            so.FindProperty("rowHeight").floatValue = 95f;
-            so.FindProperty("rowY").floatValue = -55f;   // [language ▼] [more...] under "Effects"
+            so.FindProperty("rowHeight").floatValue = 80f;
+            so.FindProperty("pickerLeft").vector2Value = new Vector2(ControlsLeft + 100f, 65f);   // right of the Effects toggle
+            so.FindProperty("moreRight").vector2Value = new Vector2(LabelRight, -45f);           // under the Effects label
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
