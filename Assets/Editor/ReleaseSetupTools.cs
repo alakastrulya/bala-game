@@ -254,7 +254,7 @@ public static class ReleaseSetupTools
     [MenuItem("Tools/Release/8. Build AAB + APK")]
     public static void BuildAndroid()
     {
-        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android) { Debug.LogError("Switch to Android first (step 7)."); return; }
+        Debug.Log("[Build] active target now: " + EditorUserBuildSettings.activeBuildTarget + " (BuildPlayer switches to Android itself)");
         if (!PlayerSettings.Android.useCustomKeystore || string.IsNullOrEmpty(PlayerSettings.Android.keystorePass))
         {
             Debug.LogError("No keystore / password: Player Settings > Publishing Settings > Custom Keystore, then type both passwords.");

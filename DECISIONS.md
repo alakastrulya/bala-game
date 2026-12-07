@@ -28,3 +28,40 @@ The agent created a "doctor-shooter" character; I replaced it with a field mouse
 2026-12-01 The Sprite Unlit graph ignored the Sprite Renderer colour, so dying enemies no longer faded out. Added a Vertex Color node (Multiply with the texture, alpha through Split).
 
 2026-11-25 I accidentally deleted the Data folder in the Project window, and Cmd+Z did not bring it back. I restored it from the Trash, together with the .meta files, so all references in the scenes stayed.
+
+
+## Weeks 14-15 - Release Sprint
+
+2026-12-02 Asked an agent for an AdMob manager and checked the order of calls against the lecture: first the UMP consent update/form, and MobileAds.Initialize runs only when ConsentInformation.CanRequestAds() is true. No ad request can happen before consent. Consent from the last session is reused, so a returning player sees the menu banner without waiting.
+
+2026-12-02 Only Google's test ad unit IDs are in the code (separate Android and iOS IDs). Real IDs would go in only for a real release, never while testing, and I never tap live ads myself.
+
+2026-12-02 The reward for the rewarded ad is a costume (red, green or purple chapan), not coins or lives, so ads never make the game easier. The costume is unlocked only inside the Show(reward => ...) callback; closing the video early gives nothing. A progress reset keeps costumes, because they were earned by watching ads.
+
+2026-12-02 The interstitial is shown only in WinMenu.NextLevel, between two levels, never during play or on Restart. At most once every 180 s, counted from the last full-screen ad (rewarded too) and from game start. A double tap on Next could start two ads - a "leaving" flag stops that.
+
+2026-12-02 The banner exists only in the Main Menu scene. AdsManager destroys it on every scene load that is not the menu, so it can never cover the game buttons.
+
+2026-12-03 Pooling: one UnityEngine.Pool.ObjectPool per prefab (Pool.Spawn / Pool.Despawn) for asyks, seeds, syringes, falling items, warning marks and all particles. Problem: pooled hazards came back already "exploded" with a frozen Rigidbody. Hazard.OnEnable now resets the collider, physics, constraints, Animator and CancelInvoke (the bomb fuse). Seeds and syringes got Launch(speed) because Start runs only once in an object's life.
+
+2026-12-03 A pooled object returned early (bullet hits the fox) still had its 3-second Destroy timer running in the old version. Despawn with a delay is now a coroutine on the object, and SetActive(false) stops it, so an old timer can never send a reused bullet back.
+
+2026-12-07 Measured pooling with a switch (Tools > Release > Pooling OFF) and a 15 s auto-fire test in Physics Game 3: without pooling 71 objects were instantiated and destroyed, with pooling 33 were created in the first seconds and then only reused (the number stops growing). In the Editor the GC Alloc counter is ~155 KB per frame in both cases because it also counts the Editor itself, so the real before/after numbers are taken from a development build on the phone with the Profiler connected: before ___ / after ___ (profiler_before.png, profiler_after.png). FPS: phone 1 (___) ___, phone 2 (___) ___.  <- WRITE YOUR PHONE NUMBERS
+
+2026-12-07 My "MUSIC" label in the Settings prefab was five separate letter sprites, so the localization swapped only the first letter and the words overlapped. Replaced the letters with one Label_MusicFull picture in 3 languages, and moved the rows so Language sits next to Effects and Privacy / Consent above Close.
+
+2026-12-07 In the Editor the UMP consent form is only a placeholder that freezes the game until it is clicked, so in the Editor the SDK starts directly; the real consent form is tested on the phone.
+
+2026-12-07 Unity 6 kept going back to the iOS build profile, so the build script calls BuildPipeline.BuildPlayer with target Android directly. Signed builds: Builds/Bala-1.0.0-1.aab (53 MB) and .apk (57 MB), the Builds folder is in .gitignore.
+
+2026-12-05 Unity 6.6 does not allow min API 24 any more (lowest is 26, Android 8.0). I kept min API 26, target API 36, IL2CPP, ARM64 only. Version 1.0.0, version code 1, +1 for every upload.
+
+2026-12-05 The keystore is in a folder outside the project (~/Keys/bala-upload.keystore) and *.keystore / *.jks are in .gitignore. The passwords are in my password manager, not in the repo.
+
+2026-12-06 Localization: my buttons are pictures with English words baked in, so Unity's text localization could not change them. I drew Kazakh and Russian versions (5x7 pixel font extended with Cyrillic and ә ғ қ ң ө ұ ү һ і) and LocalizedImage swaps them by language. Words have different lengths, so the button width follows the new picture.
+
+2026-12-06 Scene texts are not changed by hand: after each scene load LocalizationManager finds every TMP text that is in the string table and adds LocalizedText. The story texts were only in Kazakh; I wrote Russian and English versions and fixed small typos in the Kazakh ones (боласың, соңында, кесесін). Texts use PressStart2P SDF, which has all Kazakh letters.
+
+2026-12-07 First start picks the language from the phone (Kazakh -> kk, Russian -> ru, else English); Settings has ҚАЗ / РУС / ENG buttons, saved in save.json.
+
+2026-12-08 Privacy policy is a static page in /docs on GitHub Pages (kk / ru / en). Settings has a Privacy button that opens it, and a Consent button that appears only when UMP says privacy options are required.
