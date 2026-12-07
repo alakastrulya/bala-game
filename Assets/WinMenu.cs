@@ -36,11 +36,11 @@ public class WinMenu : MonoBehaviour
         string result = "";
         if (score >= 0)
         {
-            result = "Score: " + score + "\nBest: " + best;
-            if (newBest) result += "\nNEW BEST!";
+            result = Loc.F("score", score) + "\n" + Loc.F("best", best);
+            if (newBest) result += "\n" + Loc.T("new_best");
         }
-        if (levelCompleteResult != null) levelCompleteResult.text = result;
-        if (winResult != null) winResult.text = result;
+        if (levelCompleteResult != null) Loc.Put(levelCompleteResult, result);
+        if (winResult != null) Loc.Put(winResult, result);
 
         JuiceManager.CancelHitStop();   // the panel stops time itself
         JuiceManager.Win();
@@ -78,7 +78,17 @@ public class WinMenu : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    bool leaving;
+
+    // Between two levels is the only place for an interstitial ad (and at most once in 3 minutes).
     public void NextLevel()
+    {
+        if (leaving) return;   // a double tap must not show two ads
+        leaving = true;
+        AdsManager.ShowInterstitialThen(GoToNextLevel);
+    }
+
+    void GoToNextLevel()
     {
         Time.timeScale = 1f;
         GameSession.StartedFromMenu = true;

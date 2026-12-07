@@ -10,11 +10,44 @@ public class Hazard : MonoBehaviour
     protected bool hasLanded;
     protected bool isDestroyed;
 
+    RigidbodyConstraints2D startConstraints;
+    float startGravity;
+
     protected virtual void Awake()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            startConstraints = rb.constraints;
+            startGravity = rb.gravityScale;
+        }
+    }
 
+    // The object can come back from the pool, so every spawn starts from a clean state.
+    protected virtual void OnEnable()
+    {
+        CancelInvoke();
+        hasLanded = false;
+        isDestroyed = false;
+
+        var col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = true;
+
+        if (rb != null)
+        {
+            rb.simulated = true;
+            rb.constraints = startConstraints;
+            rb.gravityScale = startGravity;
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
+
+        if (animator != null)
+        {
+            animator.Rebind();
+            animator.Update(0f);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D c)
@@ -44,7 +77,7 @@ public class Hazard : MonoBehaviour
     }
     protected virtual void OnLanded()
     {
-        Destroy(gameObject, 5f);
+        Pool.Despawn(gameObject, 5f);
     }
 
     protected virtual void OnHitPlayer(Health player)
@@ -70,11 +103,11 @@ public class Hazard : MonoBehaviour
         if (animator != null)
         {
             animator.SetBool("Explode", true);
-            Destroy(gameObject, explodeTime);
+            Pool.Despawn(gameObject, explodeTime);
         }
         else
         {
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
         }
     }
 

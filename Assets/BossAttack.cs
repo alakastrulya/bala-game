@@ -47,8 +47,8 @@ public class BossAttack : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             float offset = (i - (count - 1) / 2f) * step;
-            Syringe s = Instantiate(syringePrefab, firePoint.position, Quaternion.Euler(0, 0, baseAngle + offset));
-            s.speed = stats.syringeSpeed;
+            Syringe s = Pool.Spawn(syringePrefab, firePoint.position, Quaternion.Euler(0, 0, baseAngle + offset));
+            s.Launch(stats.syringeSpeed);
         }
 
         AudioManager.Play(Sfx.BossShoot);
