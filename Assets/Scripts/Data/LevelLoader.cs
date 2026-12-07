@@ -47,9 +47,9 @@ public class LevelLoader : MonoBehaviour
     IEnumerator ShowIntro()
     {
         if (levelText == null) yield break;
-        levelText.text = data.levelName + "\n" + data.description;
+        Loc.Put(levelText, Loc.Auto(data.levelName) + "\n" + Loc.Auto(data.description));
         yield return new WaitForSeconds(introTime);
-        levelText.text = data.levelName;
+        Loc.Put(levelText, Loc.Auto(data.levelName));
     }
 
     void OnDestroy()

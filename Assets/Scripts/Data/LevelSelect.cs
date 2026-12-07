@@ -41,8 +41,8 @@ public class LevelSelect : MonoBehaviour
 
         if (confirmText != null)
         {
-            if (opened <= 1 && !anyScore) confirmText.text = "There is no progress yet.";
-            else confirmText.text = "Levels 2-" + opened + " will be locked again\nand all best scores will be deleted.\nThis cannot be undone.";
+            if (opened <= 1 && !anyScore) Loc.Put(confirmText, Loc.T("no_progress"));
+            else Loc.Put(confirmText, Loc.F("reset_warning", opened));
         }
         confirmPanel.SetActive(true);
     }
@@ -71,7 +71,7 @@ public class LevelSelect : MonoBehaviour
             if (i < bestTexts.Length && bestTexts[i] != null)
             {
                 int best = SaveSystem.BestScore(i);
-                bestTexts[i].text = best > 0 ? "Best: " + best : "";
+                Loc.Put(bestTexts[i], best > 0 ? Loc.F("best", best) : "");
             }
         }
     }

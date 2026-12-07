@@ -16,7 +16,7 @@ public class SaveNotice : MonoBehaviour
     IEnumerator Show()
     {
         SaveSystem.AcknowledgeLoadFailed();
-        message.text = "Save file was damaged.\nProgress was reset.";
+        Loc.Put(message, Loc.T("save_damaged"));
         message.gameObject.SetActive(true);
         yield return new WaitForSeconds(showTime);
         message.gameObject.SetActive(false);
