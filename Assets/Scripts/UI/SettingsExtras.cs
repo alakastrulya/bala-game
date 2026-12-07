@@ -76,6 +76,11 @@ public class SettingsExtras : MonoBehaviour
     }
 
     // ---------- drop-down ----------
+    // Opens like a small pop-up: the languages sit on their own board under the picker,
+    // and buttons of the panel that would be under the board are hidden while it is open.
+    static readonly Color Border = new Color32(74, 42, 18, 255);
+    static readonly Color Board = new Color32(244, 231, 204, 255);
+
     void ToggleDropdown()
     {
         if (dropdown != null) { CloseDropdown(); return; }
@@ -83,42 +88,90 @@ public class SettingsExtras : MonoBehaviour
         Canvas canvas = GetComponentInParent<Canvas>().rootCanvas;
         LocLibrary lib = LocLibrary.Get;
 
-        // invisible full-screen layer: a tap anywhere outside the list closes it
+        // dark layer over everything: a tap anywhere outside the list closes it
         dropdown = new GameObject("LanguageDropdown", typeof(RectTransform), typeof(Image), typeof(Button));
         var layer = (RectTransform)dropdown.transform;
         layer.SetParent(canvas.transform, false);
         layer.anchorMin = Vector2.zero;
         layer.anchorMax = Vector2.one;
         layer.offsetMin = layer.offsetMax = Vector2.zero;
-        dropdown.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.001f);
+        dropdown.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.001f);   // invisible, only catches taps
+        dropdown.GetComponent<Button>().transition = Selectable.Transition.None;
         dropdown.GetComponent<Button>().onClick.AddListener(CloseDropdown);
         layer.SetAsLastSibling();
 
-        // the list starts right under the picker, in the picker's own size
         RectTransform p = picker.rectTransform;
         Vector2 size = p.sizeDelta * p.lossyScale.x / canvas.transform.lossyScale.x;
-        Vector3 local = layer.InverseTransformPoint(p.position);
-        float step = size.y + 6f;
+        Vector3 centre = layer.InverseTransformPoint(p.position);
 
-        for (int i = 0; i < Codes.Length; i++)
+        // the picker itself is drawn again on top of the dark layer, so it stays bright
+        Button top = UiBuild.SpriteButton("Picker", layer, picker.sprite, Vector2.zero, size.y, CloseDropdown);
+        ((RectTransform)top.transform).sizeDelta = size;
+        ((RectTransform)top.transform).anchoredPosition = centre;
+
+        // board under the picker with the three languages
+        const float pad = 14f, gap = 8f;
+        float boardH = pad * 2 + Codes.Length * size.y + (Codes.Length - 1) * gap;
+        Vector2 boardPos = new Vector2(centre.x, centre.y - size.y / 2f - 8f - boardH / 2f);
+        RectTransform border = MakeRect("Border", layer, boardPos, new Vector2(size.x + pad * 2 + 8f, boardH + 8f), Border);
+        HideButtonsUnder(border);
+        MakeRect("Board", layer, boardPos, new Vector2(size.x + pad * 2, boardH), Board);
+
+        float y = boardPos.y + boardH / 2f - pad - size.y / 2f;
+        foreach (string code in Codes)
         {
-            string code = Codes[i];
-            Sprite s = Pick(lib.langKk, lib.langRu, lib.langEn, code);
-            Button option = UiBuild.SpriteButton("Option_" + code, layer, s, Vector2.zero, size.y, () =>
+            string c = code;
+            Sprite s = Pick(lib.langKk, lib.langRu, lib.langEn, c);
+            Button option = UiBuild.SpriteButton("Option_" + c, layer, s, Vector2.zero, size.y, () =>
             {
-                Loc.Set(code);
+                Loc.Set(c);
                 CloseDropdown();
             });
             var rt = (RectTransform)option.transform;
             rt.sizeDelta = size;
-            rt.anchoredPosition = new Vector2(local.x, local.y - step * (i + 1));
-            if (code == Loc.Lang) option.GetComponent<Image>().color = new Color(1f, 0.92f, 0.7f);   // current one is warmer
+            rt.anchoredPosition = new Vector2(centre.x, y);
+            if (c == Loc.Lang) option.GetComponent<Image>().color = new Color(1f, 0.9f, 0.65f);   // current language is warmer
+            y -= size.y + gap;
         }
+    }
+
+    static RectTransform MakeRect(string name, Transform parent, Vector2 pos, Vector2 size, Color color)
+    {
+        Image img = UiBuild.Image(name, parent, null, pos, size);
+        img.preserveAspect = false;
+        img.color = color;
+        img.raycastTarget = true;   // taps on the board do not close the list
+        return img.rectTransform;
+    }
+
+    readonly List<GameObject> hiddenUnderBoard = new List<GameObject>();
+
+    // e.g. "Close" / "Reset" under the list: hidden while the list is open, so nothing overlaps
+    void HideButtonsUnder(RectTransform board)
+    {
+        Rect area = WorldRect(board);
+        Transform panel = transform.parent;
+        foreach (Button b in panel.GetComponentsInChildren<Button>())
+        {
+            if (b.transform.IsChildOf(transform)) continue;   // our own picker / more...
+            if (!WorldRect((RectTransform)b.transform).Overlaps(area)) continue;
+            b.gameObject.SetActive(false);
+            hiddenUnderBoard.Add(b.gameObject);
+        }
+    }
+
+    static Rect WorldRect(RectTransform rt)
+    {
+        var c = new Vector3[4];
+        rt.GetWorldCorners(c);
+        return new Rect(c[0].x, c[0].y, c[2].x - c[0].x, c[2].y - c[0].y);
     }
 
     void CloseDropdown()
     {
         if (dropdown != null) Destroy(dropdown);
         dropdown = null;
+        foreach (GameObject go in hiddenUnderBoard) if (go != null) go.SetActive(true);
+        hiddenUnderBoard.Clear();
     }
 }
