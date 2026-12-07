@@ -1210,11 +1210,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892c83a79b7254ab082bc7ea84db62c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsExtras
-  rowHeight: 80
-  labelRight: -150
-  controlsLeft: -120
-  languageY: -20
-  privacyY: -125
+  rowHeight: 95
+  rowY: -55
 --- !u!1 &4992073088315134859
 GameObject:
   m_ObjectHideFlags: 0

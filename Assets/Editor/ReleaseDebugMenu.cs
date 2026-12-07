@@ -39,6 +39,17 @@ public static class ReleaseDebugMenu
     [MenuItem("Tools/Release Test/Run GC Benchmark (15 s, in a level)")]
     static void Bench() { GcBenchmark.Run(); Tick(); }
 
+    [MenuItem("Tools/Release Test/Open Language Drop-down")]
+    static void Dropdown()
+    {
+        var e = Object.FindFirstObjectByType<SettingsExtras>();
+        if (e != null) e.SendMessage("ToggleDropdown");
+        Tick();
+    }
+
+    [MenuItem("Tools/Release Test/Open Ads and Data window")]
+    static void Advanced() { AdvancedSettings.Open(); Tick(); }
+
     [MenuItem("Tools/Release Test/Repaint Game View")] static void Repaint() => Tick();
 
     // when Unity is not the front app the game loop sleeps - run a few frames and redraw

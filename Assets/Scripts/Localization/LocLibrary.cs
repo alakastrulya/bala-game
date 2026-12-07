@@ -26,9 +26,12 @@ public class LocLibrary : ScriptableObject
     public SpriteSet[] sprites;
 
     [Header("Sprites for the parts that are built from code")]
-    public Sprite langKk;
+    public Sprite langKk;       // language list: "ҚАЗАҚША"
     public Sprite langRu;
     public Sprite langEn;
+    public Sprite langPickKk;   // closed drop-down: "ҚАЗАҚША ▼"
+    public Sprite langPickRu;
+    public Sprite langPickEn;
     public Sprite panelFrame;
     public Sprite arrowLeft;
     public Sprite arrowRight;

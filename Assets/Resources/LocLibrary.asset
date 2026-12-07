@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocLibrary
   font: {fileID: 11400000, guid: 00404128805474e0daad2be50b8aad8c, type: 2}
   sprites:
+  - en: {fileID: 21300000, guid: c1b887ea3682e4b7f9435bc881c5f748, type: 3}
+    ru: {fileID: 21300000, guid: b2e49d21c7c094cc9af60646f1bbaa86, type: 3}
+    kk: {fileID: 21300000, guid: 8232065fbc0bf4392b31aab5ee188759, type: 3}
   - en: {fileID: 21300000, guid: c27049e41557a4d65ab78f30cc127fd0, type: 3}
     ru: {fileID: 21300000, guid: e4c8f0abd677b45bb94a4b9e5da46718, type: 3}
     kk: {fileID: 21300000, guid: 8f052888c620e41318f1bd1c57f458e8, type: 3}
@@ -92,6 +95,9 @@ MonoBehaviour:
   - en: {fileID: 6508195972617911902, guid: 79c30e4ce630b4ebc9455bd861ed5c97, type: 3}
     ru: {fileID: 21300000, guid: a188ab585ac0944d980dc88c1c418c1d, type: 3}
     kk: {fileID: 21300000, guid: e7b80e111e6d44de984f6694392eb2cc, type: 3}
+  - en: {fileID: 21300000, guid: 2e6eaf205050a43df901eb05149603ae, type: 3}
+    ru: {fileID: 21300000, guid: 4aa00ba6dcb034d5d8bbe77b0f3f1a45, type: 3}
+    kk: {fileID: 21300000, guid: 2c67017d8885d477597947cc96165052, type: 3}
   - en: {fileID: 2138463229558995594, guid: 8502f882479034bad8f1dd33ffb178b3, type: 3}
     ru: {fileID: 21300000, guid: 956d811865bc4495a9f31e779575242d, type: 3}
     kk: {fileID: 21300000, guid: 1b030ee2da9fe4e608d242ae3c47abbb, type: 3}
@@ -107,6 +113,9 @@ MonoBehaviour:
   langKk: {fileID: 21300000, guid: c4dbbd7699dc54c6e8650693eadacfd4, type: 3}
   langRu: {fileID: 21300000, guid: f2f22cb499fea4edf80110b537da2e9f, type: 3}
   langEn: {fileID: 21300000, guid: 97a3e2a67b4f04e45a1698999ad5bf9a, type: 3}
+  langPickKk: {fileID: 21300000, guid: e1bd24969e333494197d96596a907cfb, type: 3}
+  langPickRu: {fileID: 21300000, guid: ef208e6bed06047838e0f6cd91b3fd7d, type: 3}
+  langPickEn: {fileID: 21300000, guid: f8bd5779ef1a04035a52f43eab61fad2, type: 3}
   panelFrame: {fileID: -4730376474356611187, guid: e47edeb3c7c954c2697221c93873e3eb, type: 3}
   arrowLeft: {fileID: 21300000, guid: 2195943de6b10456993543f7bd381759, type: 3}
   arrowRight: {fileID: 21300000, guid: 3263ec91fcb314952a0922bc13be12d2, type: 3}

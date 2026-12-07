@@ -120,5 +120,10 @@ public static class LocTable
         Add("costume_unlocked", "New costume!",
             "Новый костюм!",
             "Жаңа киім!");
+        Add("privacy_info",
+            "Bala keeps your progress only on this phone. The ads come from Google AdMob.\n\nPRIVACY - read our privacy policy.\nCONSENT - change your choice about personalised ads.",
+            "Bala хранит прогресс только на этом телефоне. Рекламу показывает Google AdMob.\n\nПРИВАТНОСТЬ - наша политика конфиденциальности.\nСОГЛАСИЕ - изменить выбор о персональной рекламе.",
+            "Bala прогресті тек осы телефонда сақтайды. Жарнаманы Google AdMob көрсетеді.\n\nҚҰПИЯЛЫЛЫҚ - құпиялылық саясатымыз.\nКЕЛІСІМ - жеке жарнама туралы таңдауды өзгерту.");
+        Add("consent_not_needed", "Your region needs no consent form.", "В вашем регионе согласие не нужно.", "Сіздің аймақта келісім қажет емес.");
     }
 }

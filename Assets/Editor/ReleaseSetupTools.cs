@@ -51,6 +51,9 @@ public static class ReleaseSetupTools
         lib.langKk = FindSprite("Btn_Lang_KK");
         lib.langRu = FindSprite("Btn_Lang_RU");
         lib.langEn = FindSprite("Btn_Lang_EN");
+        lib.langPickKk = FindSprite("Btn_LangPick_KK");
+        lib.langPickRu = FindSprite("Btn_LangPick_RU");
+        lib.langPickEn = FindSprite("Btn_LangPick_EN");
         lib.arrowLeft = FindSprite("Btn_Arrow_L");
         lib.arrowRight = FindSprite("Btn_Arrow_R");
         lib.panelFrame = FindSprite("Panel_Frame");
@@ -316,11 +319,8 @@ public static class ReleaseSetupTools
             extras.anchoredPosition = Vector2.zero;
             extras.sizeDelta = new Vector2(1000f, 600f);
             var so = new SerializedObject(extras.GetComponent<SettingsExtras>());
-            so.FindProperty("rowHeight").floatValue = 80f;
-            so.FindProperty("labelRight").floatValue = LabelRight;
-            so.FindProperty("controlsLeft").floatValue = ControlsLeft;
-            so.FindProperty("languageY").floatValue = -20f;
-            so.FindProperty("privacyY").floatValue = -125f;
+            so.FindProperty("rowHeight").floatValue = 95f;
+            so.FindProperty("rowY").floatValue = -55f;   // [language ▼] [more...] under "Effects"
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
