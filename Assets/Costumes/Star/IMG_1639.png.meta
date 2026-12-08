@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: a889227107a04eb191e1c04412052775
+guid: f0b1a3378d6142b6b54bee65f30775db
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2074080506184751657
-    second: IMG_1625_0
-  - first:
-      213: -2421656357892983500
-    second: IMG_1625_1
-  - first:
-      213: -3433791371892997494
-    second: IMG_1625_2
+      213: -5719155623684579896
+    second: IMG_1639_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -121,35 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_1625_0
+      name: IMG_1639_0
       rect:
         serializedVersion: 2
-        x: 120
-        y: 441
-        width: 22
-        height: 525
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 92a54be3b3d98cc10800000000000000
-      internalID: 2074080506184751657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IMG_1625_1
-      rect:
-        serializedVersion: 2
-        x: 331
+        x: 249
         y: 0
-        width: 755
-        height: 945
+        width: 649
+        height: 918
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,30 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 435f8bb7f5c846ed0800000000000000
-      internalID: -2421656357892983500
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: IMG_1625_2
-      rect:
-        serializedVersion: 2
-        x: 1049
-        y: 511
-        width: 11
-        height: 421
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a824485b0f8b850d0800000000000000
-      internalID: -3433791371892997494
+      spriteID: 8cd5a1bf24a71a0b0800000000000000
+      internalID: -5719155623684579896
       vertices: []
       indices: 
       edges: []
@@ -200,9 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_1625_0: 2074080506184751657
-      IMG_1625_1: -2421656357892983500
-      IMG_1625_2: -3433791371892997494
+      IMG_1639_0: -5719155623684579896
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
