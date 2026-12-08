@@ -19,7 +19,7 @@ public static class ReleaseSetupTools
     const string CostumeFolder = "Assets/Costumes";
     const string ResourcesFolder = "Assets/Resources";
     const string FontGuid = "00404128805474e0daad2be50b8aad8c";   // PressStart2P-Regular 2 SDF (has all Kazakh letters)
-    static readonly string[] CostumeOrder = { "Red", "Green", "Purple" };
+    static readonly string[] CostumeOrder = { "Red", "Green", "Star" };
     const string PreviewSheet = "IMG_1612 (1)";
 
     [MenuItem("Tools/Release/1. Fill Localization Library")]
@@ -94,7 +94,9 @@ public static class ReleaseSetupTools
             list.Add(MakeCostume("costume_" + (i + 1), sprites));
         }
 
-        list[list.Count - 1].adsToUnlock = 3;   // the last, rarest chapan takes 3 ads
+        // the rarer the costume, the more rewarded ads it takes: red 1, green 3, star 5
+        int[] ads = { 1, 1, 3, 5 };
+        for (int i = 0; i < list.Count && i < ads.Length; i++) list[i].adsToUnlock = ads[i];
         lib.costumes = list.ToArray();
         EditorUtility.SetDirty(lib);
         AssetDatabase.SaveAssets();
