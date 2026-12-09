@@ -51,6 +51,19 @@ The agent created a "doctor-shooter" character; I replaced it with a field mouse
   - after (pooling ON): 722 frames, 24 objects instantiated (-47%), GC Alloc 64 397.9 KB total (-10%), 91 334 B/frame average (-10%), biggest frame 274 274 B (-16%); a peak shooting frame in the Profiler: PlayerLoop 0.9 KB, all in UpdateScene (before: 11.8 KB, about 13x less) - profiler_after.png, profiler_after_console.png
   - Why the average drops only ~10%: in the Editor the GC Alloc counter also counts the Editor itself (EditorLoop, inspector, profiler): the Memory graph shows ~50 KB in a shooting frame, but the game part (PlayerLoop) is only 0.9 KB. The number pooling really removes is Instantiate/Destroy calls: 45 -> 24. The 24 left are the first copies the pool creates (warm-up) plus objects that are not pooled; after that bullets and hit effects are only reused.
   - FPS on real phones (release build, FPS counter on screen, clips filmed by friends): phone 1 Samsung Galaxy S25 Ultra - stable 60 FPS (the cap, targetFrameRate 60); phone 2 Redmi Note 12S - 58-60 FPS in the mountains and the yurt, lowest about 45 FPS on the steppe level and the boss fight (many grass sprites, animals, particles and enemies at once). Both stay above the 30 FPS target.
+  - 2026-12-09 Profiler on a real device: development build (Development Build + Autoconnect Profiler) on my iPhone, Profiler connected over USB (target 'localhost', console shows iPhonePlayer). Frames stay around 16 ms = 60 FPS while playing; memory ~345 MB instead of ~4.7 GB in the Editor, and there is no EditorLoop, so these are the real phone numbers - docs/proofs/profiler_phone.png. The release AAB/APK are built without these options.
+  - iOS problem: the first iPhone build crashed on start with 'Google Mobile Ads SDK was initialized without an application ID'. Reason: Unity crashed at the end of the iOS build (XcodeHelper.CloseTargetProjectOnXcode) because Xcode was open, so the post-build step that writes GADApplicationIdentifier into Info.plist never ran. Fix: close Xcode before building, and Assets/Editor/IosAdMobPlistFix.cs adds the test app ID after every iOS build if it is missing.
+
+
+### Where the agent was wrong (weeks 14-15) and what I changed
+
+2026-12-09 Asked the agent to explain my code for the defense. It named the wrong scripts: it said shooting is in Player2D (it is Shooter.cs, and the damage comes from PlayerStats) and that the fox wind-up has 3 sound clips (it has 1). I checked each script myself before writing my notes.
+
+2026-12-09 Asked the agent how to take the Profiler "before" screenshot. Its first instructions gave only the CPU overview without GC Alloc, and in my first run the player died, so the level reload added garbage. I added the Memory module, picked a real shooting frame and re-ran the test without dying.
+
+2026-12-09 The agent's earlier note here said the Editor shows ~155 KB per frame in both cases and left blanks for phone numbers. I replaced it with my own measured numbers and the two phones my friends tested on.
+
+2026-12-09 The agent told me to rebuild the iOS project with Replace while Xcode was still open. Unity crashed every time (Editor.log: XcodeHelper.CloseTargetProjectOnXcode), and that is also why the iPhone build had no AdMob app ID. Now I close Xcode before building, and a post-build script checks the ID.
 
 2026-12-07 My "MUSIC" label in the Settings prefab was five separate letter sprites, so the localization swapped only the first letter and the words overlapped. Replaced the letters with one Label_MusicFull picture in 3 languages, and moved the rows so Language sits next to Effects and Privacy / Consent above Close.
 
