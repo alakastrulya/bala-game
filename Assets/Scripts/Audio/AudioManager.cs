@@ -5,11 +5,10 @@ using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// One object for all sound. Created by code before the first scene, lives through scene loads.
 public class AudioManager : MonoBehaviour
 {
     const int SfxVoices = 8;
-    const float MinVolume = 0.0001f;   // Log10(0) is minus infinity; 0.0001 is exactly -80 dB
+    const float MinVolume = 0.0001f;   
     const string MusicParam = "MusicVol";
     const string SfxParam = "SFXVol";
 
@@ -22,7 +21,7 @@ public class AudioManager : MonoBehaviour
     int nextVoice;
     readonly Dictionary<Sfx, int> lastClip = new Dictionary<Sfx, int>();
 
-    // ---------- start-up ----------
+ 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
     {
@@ -57,7 +56,6 @@ public class AudioManager : MonoBehaviour
         for (int i = 0; i < SfxVoices; i++) voices[i] = NewSource(lib.sfxGroup, false);
         uiSource = NewSource(lib.uiGroup != null ? lib.uiGroup : lib.sfxGroup, false);
 
-        // pause sets Time.timeScale = 0, so the mixer must run on real time
         if (lib.mixer != null) lib.mixer.updateMode = AudioMixerUpdateMode.UnscaledTime;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -74,13 +72,12 @@ public class AudioManager : MonoBehaviour
         s.outputAudioMixerGroup = group;
         s.playOnAwake = false;
         s.loop = loop;
-        s.spatialBlend = 0f;   // 2D game: same volume everywhere
+        s.spatialBlend = 0f;  
         return s;
     }
 
     void Start()
     {
-        // SetFloat does not work in Awake, so saved volumes are applied here
         ApplyVolumes();
     }
 
@@ -117,11 +114,10 @@ public class AudioManager : MonoBehaviour
         Play(Sfx.UIClick);
     }
 
-    // ---------- music ----------
     void PlayMusic(AudioClip clip)
     {
         if (clip == null) return;
-        if (currentMusic.clip == clip && currentMusic.isPlaying) return;   // same track keeps playing on Retry
+        if (currentMusic.clip == clip && currentMusic.isPlaying) return;   
 
         AudioSource next = currentMusic == musicA ? musicB : musicA;
         next.clip = clip;
@@ -146,7 +142,6 @@ public class AudioManager : MonoBehaviour
         to.volume = 1f;
     }
 
-    // ---------- sound effects ----------
     public static void Play(Sfx id)
     {
         if (Instance != null) Instance.PlayEvent(id);
@@ -159,7 +154,7 @@ public class AudioManager : MonoBehaviour
 
         int i = Random.Range(0, e.clips.Length);
         if (e.clips.Length > 1 && lastClip.TryGetValue(id, out int last) && i == last)
-            i = (i + 1) % e.clips.Length;   // never the same clip twice in a row
+            i = (i + 1) % e.clips.Length;   
         lastClip[id] = i;
         if (e.clips[i] == null) return;
 
@@ -184,7 +179,6 @@ public class AudioManager : MonoBehaviour
         return oldest;
     }
 
-    // ---------- pause ----------
     public static void SetPaused(bool paused)
     {
         if (Instance == null) return;
@@ -193,7 +187,6 @@ public class AudioManager : MonoBehaviour
         if (snap != null) snap.TransitionTo(l.pauseFadeTime);
     }
 
-    // ---------- volume ----------
     public static float ToDecibels(float value)
     {
         return Mathf.Log10(Mathf.Max(value, MinVolume)) * 20f;

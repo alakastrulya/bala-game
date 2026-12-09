@@ -6,14 +6,10 @@ using GoogleMobileAds.Ump.Api;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Created by itself before the first scene, lives in all scenes.
-// Order: ask for consent (UMP) -> only if ads may be requested -> start the Mobile Ads SDK -> load ads.
-//   Rewarded     - only from the Wardrobe button, the costume is given ONLY inside the reward callback.
-//   Interstitial - only between levels (WinMenu.NextLevel), at most once every 3 minutes.
-//   Banner       - only in the Main Menu scene, removed as soon as a level starts.
+
 public class AdsManager : MonoBehaviour
 {
-    // ---------- Google TEST ad units. Real IDs are NOT used while testing. ----------
+   
 #if UNITY_ANDROID
     const string BannerId       = "ca-app-pub-3940256099942544/6300978111";
     const string InterstitialId = "ca-app-pub-3940256099942544/1033173712";
@@ -28,14 +24,13 @@ public class AdsManager : MonoBehaviour
     const string RewardedId     = "unused";
 #endif
 
-    const float InterstitialGap = 180f;   // seconds between full-screen ads
-    const float RetryDelay = 30f;         // if an ad did not load, try again later
+    const float InterstitialGap = 180f;   
+    const float RetryDelay = 30f;         
     const string MenuScene = "Main Menu";
 
-    // Shows the consent form as if the phone were in Europe, so it can be tested in Kazakhstan.
-    // Turn OFF before a real release.
+
     const bool DebugConsentAsEea = true;
-    // Paste the hashed device ID that the UMP SDK prints in the log (Xcode / logcat) here.
+
     static readonly List<string> TestDeviceIds = new List<string> { };
 
     public static AdsManager Instance { get; private set; }
@@ -44,7 +39,7 @@ public class AdsManager : MonoBehaviour
     public static bool PrivacyOptionsRequired =>
         ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
 
-    public static event Action StateChanged;   // Wardrobe / Settings refresh their buttons
+    public static event Action StateChanged;  
 
     bool sdkStarted;
     float lastFullScreenAd;
@@ -71,8 +66,8 @@ public class AdsManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        MobileAdsEventExecutor.Initialize();   // the helper that brings SDK callbacks back to the main thread
-        lastFullScreenAd = Time.realtimeSinceStartup;   // no interstitial in the first 3 minutes
+        MobileAdsEventExecutor.Initialize();   
+        lastFullScreenAd = Time.realtimeSinceStartup;   
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -86,12 +81,11 @@ public class AdsManager : MonoBehaviour
         RequestConsent();
     }
 
-    // ---------- 1. Consent (UMP) ----------
+    
     void RequestConsent()
     {
 #if UNITY_EDITOR
-        // In the Editor the consent form is only a placeholder that freezes the game until it is clicked.
-        // The real form is tested on the phone; here the SDK (with test placeholder ads) starts at once.
+        
         StartSdk();
         return;
 #endif
@@ -105,7 +99,7 @@ public class AdsManager : MonoBehaviour
             };
         }
 
-        // consent from the last session is already known -> ads can start at once
+        
         if (ConsentInformation.CanRequestAds()) StartSdk();
 
         ConsentInformation.Update(request, updateError =>
@@ -127,7 +121,7 @@ public class AdsManager : MonoBehaviour
         });
     }
 
-    // Settings -> "Consent" button (shown only when the law asks for it)
+    
     public static void ShowPrivacyOptions()
     {
         ConsentForm.ShowPrivacyOptionsForm(error =>
@@ -140,17 +134,17 @@ public class AdsManager : MonoBehaviour
         });
     }
 
-    // ---------- 2. SDK ----------
+    
     void StartSdk()
     {
         if (sdkStarted) return;
         sdkStarted = true;
 
         MobileAds.RaiseAdEventsOnUnityMainThread = true;
-        MobileAds.SetiOSAppPauseOnBackground(true);   // game and music pause while an ad is open on iPhone
+        MobileAds.SetiOSAppPauseOnBackground(true);   
         MobileAds.SetRequestConfiguration(new RequestConfiguration
         {
-            MaxAdContentRating = MaxAdContentRating.G   // only ads suitable for all ages
+            MaxAdContentRating = MaxAdContentRating.G   
         });
 
         MobileAds.Initialize(status =>
@@ -164,7 +158,7 @@ public class AdsManager : MonoBehaviour
         });
     }
 
-    // ---------- 3. Rewarded ----------
+    
     void LoadRewarded()
     {
         if (rewarded != null) { rewarded.Destroy(); rewarded = null; }
@@ -193,8 +187,7 @@ public class AdsManager : MonoBehaviour
         });
     }
 
-    // The reward is given ONLY here, in the callback, after the player watched the ad.
-    // Closing the ad early = no callback = no costume.
+    
     public static bool ShowRewarded(Action onReward)
     {
         if (!RewardedReady) return false;
@@ -206,7 +199,6 @@ public class AdsManager : MonoBehaviour
         return true;
     }
 
-    // ---------- 4. Interstitial ----------
     void LoadInterstitial()
     {
         if (interstitial != null) { interstitial.Destroy(); interstitial = null; }
@@ -236,8 +228,7 @@ public class AdsManager : MonoBehaviour
         });
     }
 
-    // WinMenu calls this when the player goes to the NEXT level.
-    // If an ad is allowed now, it is shown first; "then" always runs (after the ad or at once).
+    
     public static void ShowInterstitialThen(Action then)
     {
         AdsManager m = Instance;
@@ -260,7 +251,7 @@ public class AdsManager : MonoBehaviour
         then?.Invoke();
     }
 
-    // ---------- 5. Banner (menus only) ----------
+    
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         UpdateBanner(scene.name);

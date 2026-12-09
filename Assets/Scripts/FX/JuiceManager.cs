@@ -6,12 +6,11 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// One object for all game-feel effects: particles, hit flash, screen shake, hit stop, post-processing.
-// Created by code before the first scene, lives through scene loads (like AudioManager).
+
 public class JuiceManager : MonoBehaviour
 {
     public static JuiceManager Instance { get; private set; }
-    public static bool On = true;                  // Settings > Effects: the before / after video
+    public static bool On = true;
     public static Vector3 ShakeOffset { get; private set; }
 
     FxLibrary lib;
@@ -25,7 +24,6 @@ public class JuiceManager : MonoBehaviour
     float fpsTimer;
     int fpsFrames;
 
-    // ---------- start-up ----------
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
     {
@@ -54,9 +52,8 @@ public class JuiceManager : MonoBehaviour
         Instance = this;
         lib = library;
         Application.targetFrameRate = lib.targetFrameRate;
-        On = SaveSystem.Data.effectsOn;   // the player's choice from Settings
+        On = SaveSystem.Data.effectsOn;
 
-        // one global post-processing Volume for every scene
         volume = gameObject.AddComponent<Volume>();
         volume.isGlobal = true;
         volume.priority = 10f;
@@ -81,7 +78,6 @@ public class JuiceManager : MonoBehaviour
         Camera cam = Camera.main;
         if (cam != null)
         {
-            // without this checkbox the Volume does nothing
             cam.GetUniversalAdditionalCameraData().renderPostProcessing = true;
             if (cam.GetComponent<CameraShake>() == null) cam.gameObject.AddComponent<CameraShake>();
         }
@@ -98,7 +94,6 @@ public class JuiceManager : MonoBehaviour
         return false;
     }
 
-    // ---------- game events: one call = every effect for that moment ----------
     public static void EnemyHit(GameObject enemy, Vector3 point)
     {
         if (!Ready) return;
@@ -169,18 +164,16 @@ public class JuiceManager : MonoBehaviour
 
     static bool Ready => Instance != null && On;
 
-    // ---------- building blocks ----------
     static void Spawn(ParticleSystem prefab, Vector3 point)
     {
         if (prefab == null) return;
         point.z = 0f;
-        Pool.Spawn(prefab, point, Quaternion.identity);   // Play On Awake starts it, when it stops it goes back to the pool
+        Pool.Spawn(prefab, point, Quaternion.identity);
     }
 
     public static void Shake(float strength)
     {
         if (!Ready) return;
-        // a weak shake never cuts a strong one that is still running
         if (Instance.shakeLeft > 0f) strength = Mathf.Max(strength, Instance.shakeStrength);
         Instance.shakeStrength = strength;
         Instance.shakeLength = Instance.lib.shakeTime;
@@ -189,7 +182,7 @@ public class JuiceManager : MonoBehaviour
 
     public static void HitStop(float seconds)
     {
-        if (!Ready || Instance.frozen || Time.timeScale == 0f) return;   // already frozen or paused
+        if (!Ready || Instance.frozen || Time.timeScale == 0f) return;
         Instance.freeze = Instance.StartCoroutine(Instance.Freeze(seconds));
     }
 
@@ -197,13 +190,13 @@ public class JuiceManager : MonoBehaviour
     {
         frozen = true;
         Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(seconds);   // real time: WaitForSeconds would never end
+        yield return new WaitForSecondsRealtime(seconds);
         Time.timeScale = 1f;
         frozen = false;
         freeze = null;
     }
 
-    // Pause and Level Complete call this before they stop time themselves
+
     public static void CancelHitStop()
     {
         if (Instance == null || !Instance.frozen) return;
@@ -215,16 +208,16 @@ public class JuiceManager : MonoBehaviour
 
     void OnDisable()
     {
-        if (frozen) { Time.timeScale = 1f; frozen = false; }   // never leave the game frozen
+        if (frozen) { Time.timeScale = 1f; frozen = false; }
     }
 
     void Update()
     {
-        // screen shake on scaled time: it stops while the game is paused
+
         if (shakeLeft > 0f)
         {
             shakeLeft -= Time.deltaTime;
-            float k = Mathf.Clamp01(shakeLeft / shakeLength);   // 1 -> 0: the shake decays
+            float k = Mathf.Clamp01(shakeLeft / shakeLength);
             ShakeOffset = (Vector3)(Random.insideUnitCircle * shakeStrength * k * k);
         }
         else ShakeOffset = Vector3.zero;
@@ -232,13 +225,13 @@ public class JuiceManager : MonoBehaviour
         UpdateFps();
     }
 
-    // ---------- Settings > Effects ----------
+
     public static void SetOn(bool on)
     {
         On = on;
         SaveSystem.SetEffectsOn(on);
         if (Instance == null) return;
-        Instance.volume.enabled = on;   // post-processing off too
+        Instance.volume.enabled = on;
         if (!on)
         {
             CancelHitStop();
@@ -247,12 +240,12 @@ public class JuiceManager : MonoBehaviour
         }
     }
 
-    // ---------- FPS counter ----------
+
     void UpdateFps()
     {
         if (fpsLabel == null) return;
         fpsFrames++;
-        fpsTimer += Time.unscaledDeltaTime;   // real time: right during hit stop and pause
+        fpsTimer += Time.unscaledDeltaTime;
         if (fpsTimer < 0.5f) return;
         fpsLabel.text = Mathf.RoundToInt(fpsFrames / fpsTimer) + " FPS";
         fpsFrames = 0;
@@ -271,7 +264,6 @@ public class JuiceManager : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
 
-        // top centre: away from the hearts (left), pause (right) and the controls (bottom)
         fpsLabel = MakeText(fpsUI.transform, "60 FPS", new Vector2(0f, -40f), new Vector2(200f, 60f));
         fpsLabel.raycastTarget = false;
     }
