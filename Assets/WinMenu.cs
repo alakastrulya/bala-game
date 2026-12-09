@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.UI;
 
 public class WinMenu : MonoBehaviour
 {
@@ -66,6 +67,7 @@ public class WinMenu : MonoBehaviour
         }
 
         if (pauseButton != null) pauseButton.SetActive(false);
+        FitToScreen(levelCompletePanel);
         levelCompletePanel.SetActive(true);
         Time.timeScale = 0f;
     }
@@ -74,8 +76,47 @@ public class WinMenu : MonoBehaviour
     {
         if (pauseButton != null) pauseButton.SetActive(false);
 
+        FitToScreen(winPanel);
         winPanel.SetActive(true);
         Time.timeScale = 0f;
+    }
+
+    // The panels were laid out for a 2340x1080 phone (anchored to the bottom-left corner).
+    // On a tablet the screen is narrower, so the panel slid to the right. Here every panel is
+    // centred and, if the screen is narrower than the design, scaled down to fit.
+    static void FitToScreen(GameObject panel)
+    {
+        if (panel == null) return;
+        RectTransform rt = panel.transform as RectTransform;
+        Canvas canvas = panel.GetComponentInParent<Canvas>(true);
+        if (rt == null || canvas == null) return;
+
+        Canvas.ForceUpdateCanvases();
+        Vector2 screen = ((RectTransform)canvas.rootCanvas.transform).rect.size;
+        if (screen.x < 1f || screen.y < 1f) return;
+
+        if (rt.anchorMin == rt.anchorMax)
+        {
+            // fixed-size panel: centre it and shrink it if it is wider than the screen
+            Vector2 design = rt.sizeDelta;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            if (design.x > 1f && design.y > 1f)
+            {
+                float s = Mathf.Min(1f, screen.x / design.x, screen.y / design.y);
+                rt.localScale = new Vector3(s, s, 1f);
+            }
+            return;
+        }
+
+        // stretched panel: it already follows the screen, only the big board picture may be too wide
+        foreach (RectTransform child in rt)
+        {
+            if (!child.name.EndsWith("Image") || child.name == "Image" || child.GetComponent<Image>() == null) continue;
+            Vector2 size = Vector2.Scale(child.rect.size, child.localScale);
+            float s = Mathf.Min(1f, screen.x * 0.95f / size.x, screen.y * 0.95f / size.y);
+            if (s < 1f) child.localScale = new Vector3(child.localScale.x * s, child.localScale.y * s, child.localScale.z);
+        }
     }
 
     bool leaving;
